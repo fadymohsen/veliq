@@ -107,7 +107,7 @@ export const REVIEWS: Review[] = [
   },
   {
     name: "Ahmed Maged Diab",
-    subtitle: "Local Guide · 23 reviews",
+    subtitle: "Local Guide · 25 reviews",
     initial: "A",
     avatarColor: "#16a34a",
     avatar: "/review-icons/ahmed-maged-diab.webp",
@@ -115,9 +115,27 @@ export const REVIEWS: Review[] = [
     date: "6 days ago",
     text: "Dealing with them is very nice and they are very skilled. ❤️",
   },
+  {
+    name: "Abdulaziz Hussieny",
+    subtitle: "5 reviews",
+    initial: "A",
+    avatarColor: "#0369a1",
+    rating: 5,
+    date: "6 days ago",
+    text: "Just got my website. Excellent service, very cooperative Team, quick response time, recommended. Thank you Eng Fady.",
+  },
+  {
+    name: "Mohamed Khatter",
+    subtitle: "2 reviews",
+    initial: "M",
+    avatarColor: "#7c3aed",
+    rating: 5,
+    date: "6 weeks ago",
+    text: "I'm currently working with VELIQ on developing the Inzerv website and mobile app. I appreciate the team's communication, professionalism, and dedication throughout the project. Highly recommended.",
+  },
 ];
 
-// Homepage shows the 6 strongest curated reviews
+// Homepage shows the 3 most professional and trust-building reviews
 export const HOMEPAGE_REVIEWS: Review[] = REVIEWS.filter((r) =>
-  ["athlete kiro azmi", "Balqes rehaili", "Window Adv", "White and Black Desert", "Ahmed Hamdi", "Coach Batool"].includes(r.name)
+  ["Window Adv", "White and Black Desert", "Abdulaziz Hussieny"].includes(r.name)
 );
