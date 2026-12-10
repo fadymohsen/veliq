@@ -17,7 +17,7 @@ const CLIENT_LOGOS = [
   { name: "Saudi Hayat",     src: "/clients/saudi-hayat.webp" },
   { name: "Alfa Transport",  src: "/logos/alfa-transport.webp" },
   { name: "Coach Batool",    src: "/logos/coach-batool.webp" },
-  { name: "Enjaz Care",      src: "/logos/enjazcare.webp" },
+  { name: "Event Spark",     src: "/clients/event-spark.png" },
   { name: "Crewhub Studio",  src: "/logos/crewhub-studio.webp" },
   { name: "Brandlab",        src: "/clients/brandlab.webp", scale: 1.25 },
   { name: "Bedouin Trails",  src: "/clients/bedouintrails.webp" },
