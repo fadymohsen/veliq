@@ -1,12 +1,36 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { HOMEPAGE_REVIEWS } from "@/lib/reviews";
 import ReviewCard from "@/components/ui/ReviewCard";
 
 const AUTO_MS = 5000;
+
+// Each card gets its own scroll ref so they fire independently
+function ScrollCard({ review, index }: { review: import("@/lib/reviews").Review; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Offset margin progressively so card 0 triggers first, then 1, then 2
+  const margin = `0px 0px -${80 + index * 60}px 0px`;
+  const inView = useInView(ref, { once: true, margin });
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end center"] });
+  const y = useTransform(scrollYProgress, [0, 1], [80, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.6], [0.88, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ y, scale, opacity }}
+      whileHover={{ y: -10, transition: { duration: 0.22, ease: "easeOut" } }}
+      className="h-full"
+    >
+      <ReviewCard review={review} />
+    </motion.div>
+  );
+}
 
 export default function ReviewsSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -70,19 +94,10 @@ export default function ReviewsSection() {
           </Link>
         </motion.div>
 
-        {/* Desktop — 3 cards, staggered scroll entrance + hover lift */}
+        {/* Desktop — each card scroll-triggered independently */}
         <div className="hidden md:grid md:grid-cols-3 gap-5">
           {HOMEPAGE_REVIEWS.map((review, i) => (
-            <motion.div
-              key={review.name}
-              initial={{ opacity: 0, y: 50, rotate: i === 0 ? -1.5 : i === 2 ? 1.5 : 0 }}
-              animate={inView ? { opacity: 1, y: 0, rotate: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.1 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -10, transition: { duration: 0.25, ease: "easeOut" } }}
-              className="h-full"
-            >
-              <ReviewCard review={review} />
-            </motion.div>
+            <ScrollCard key={review.name} review={review} index={i} />
           ))}
         </div>
 
