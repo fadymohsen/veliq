@@ -24,6 +24,7 @@ const CLIENT_LOGOS = [
   { name: "Window Adv",      src: "/clients/windowadv.webp" },
   { name: "Captain Maged",   src: "/clients/captainmaged.webp" },
   { name: "Lamat El Arabia", src: "/clients/lamat-elarabia.webp", scale: 1.4 },
+  { name: "Nothing Agency",  src: "/clients/nothing.png" },
 ];
 
 const SERVICES = ["Web Design", "Mobile", "SEO", "Branding", "Marketing", "Data"];
