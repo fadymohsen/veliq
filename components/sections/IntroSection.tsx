@@ -28,6 +28,7 @@ const CLIENT_LOGOS = [
   { name: "Leader Strategies", src: "/clients/leader-strategy.webp" },
   { name: "Diwan Roasters",   src: "/clients/diwan-roasters.png" },
   { name: "ISC Motors",       src: "/clients/isc-motors.png" },
+  { name: "Inzerv",           src: "/clients/inzerv.jpg" },
 ];
 
 const SERVICES = ["Web Design", "Mobile", "SEO", "Branding", "Marketing", "Data"];
