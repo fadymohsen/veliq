@@ -11,7 +11,7 @@ const EQ_TRACKING = "-0.05em";
 const CLIENT_LOGOS = [
   { name: "Coach Roshdy",    src: "/clients/coach-mohamed-roshdy.svg" },
   { name: "Initio",          src: "/clients/initio.svg" },
-  { name: "Fanous Clinic",   src: "/clients/fanous-clinic.webp" },
+  { name: "Enjaz Care",      src: "/logos/enjazcare.webp" },
   { name: "Yamin Estate",    src: "/clients/yamin-estate.webp" },
   { name: "RedBone Gym",     src: "/clients/redbone-gym.webp" },
   { name: "Saudi Hayat",     src: "/clients/saudi-hayat.webp" },
