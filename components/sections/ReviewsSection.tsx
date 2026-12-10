@@ -23,9 +23,8 @@ function ScrollCard({ review, index }: { review: import("@/lib/reviews").Review;
   return (
     <motion.div
       ref={ref}
-      style={{ y, scale, opacity }}
+      style={{ y, scale, opacity, height: "100%" }}
       whileHover={{ y: -10, transition: { duration: 0.22, ease: "easeOut" } }}
-      className="h-full"
     >
       <ReviewCard review={review} />
     </motion.div>
@@ -95,7 +94,7 @@ export default function ReviewsSection() {
         </motion.div>
 
         {/* Desktop — each card scroll-triggered independently */}
-        <div className="hidden md:grid md:grid-cols-3 gap-5">
+        <div className="hidden md:grid md:grid-cols-3 gap-5 items-stretch" style={{ gridAutoRows: "1fr" }}>
           {HOMEPAGE_REVIEWS.map((review, i) => (
             <ScrollCard key={review.name} review={review} index={i} />
           ))}
@@ -105,7 +104,7 @@ export default function ReviewsSection() {
         <div className="flex flex-col gap-5 md:hidden">
           <div
             className="relative"
-            style={{ minHeight: 320 }}
+            style={{ height: 480 }}
             onTouchStart={e => { dragStartX.current = e.touches[0].clientX; setPaused(true); }}
             onTouchEnd={e => {
               const delta = e.changedTouches[0].clientX - dragStartX.current;
@@ -123,7 +122,7 @@ export default function ReviewsSection() {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full"
+                className="w-full h-full"
               >
                 <ReviewCard review={HOMEPAGE_REVIEWS[index]} clampText={false} />
               </motion.div>
