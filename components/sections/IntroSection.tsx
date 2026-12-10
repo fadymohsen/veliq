@@ -24,7 +24,10 @@ const CLIENT_LOGOS = [
   { name: "Window Adv",      src: "/clients/windowadv.webp" },
   { name: "Captain Maged",   src: "/clients/captainmaged.webp" },
   { name: "Lamat El Arabia", src: "/clients/lamat-elarabia.webp", scale: 1.4 },
-  { name: "Nothing Agency",  src: "/clients/nothing.png" },
+  { name: "Nothing Agency",    src: "/clients/nothing.png" },
+  { name: "Leader Strategies", src: "/clients/leader-strategy.webp" },
+  { name: "Diwan Roasters",   src: "/clients/diwan-roasters.png" },
+  { name: "ISC Motors",       src: "/clients/isc-motors.png" },
 ];
 
 const SERVICES = ["Web Design", "Mobile", "SEO", "Branding", "Marketing", "Data"];
