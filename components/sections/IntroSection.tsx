@@ -81,6 +81,28 @@ function Word({ text, wordDelay, inView, color = "white", glowColor }: {
   );
 }
 
+type Logo = { name: string; src: string; scale?: number };
+
+function LogoCard({ logo }: { logo: Logo }) {
+  return (
+    <div
+      className="flex-shrink-0 flex items-center justify-center rounded-[18px] h-[96px] w-[160px] bg-[var(--surface-card)] border border-[var(--border-subtle)] p-3 transition-all duration-300 hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)] group cursor-default"
+      style={{ boxShadow: "0 0 0 0 transparent", transition: "box-shadow 0.3s, border-color 0.3s, background 0.3s" }}
+      onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 20px rgba(99,102,241,0.15)")}
+      onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 0 0 0 transparent")}
+    >
+      <Image
+        src={logo.src}
+        alt={logo.name}
+        width={160}
+        height={64}
+        className="object-contain w-auto h-full max-h-[72px] opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+        style={logo.scale ? { transform: `scale(${logo.scale})` } : undefined}
+      />
+    </div>
+  );
+}
+
 export default function IntroSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
@@ -204,20 +226,45 @@ export default function IntroSection() {
           </div>
         </div>
 
-        {/* Logos */}
-        <div className="w-full grid grid-cols-3 md:grid-cols-5 gap-2">
-          {CLIENT_LOGOS.map((logo, i) => (
-            <motion.div
-              key={logo.name}
-              className="flex items-center justify-center rounded-[18px] h-[104px] md:h-[96px] bg-[var(--surface-card)] border border-[var(--border-subtle)] p-3"
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.65, delay: 1.55 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Image src={logo.src} alt={logo.name} width={160} height={64} className="object-contain w-auto h-full max-h-[80px] md:max-h-[72px]" style={"scale" in logo ? { transform: `scale(${logo.scale})` } : undefined} />
-            </motion.div>
-          ))}
-        </div>
+        {/* Logos — infinite marquee */}
+        <style>{`
+          @keyframes marquee-left  { from { transform: translateX(0) }    to { transform: translateX(-50%) } }
+          @keyframes marquee-right { from { transform: translateX(-50%) }  to { transform: translateX(0) }   }
+          .marquee-left  { animation: marquee-left  28s linear infinite; }
+          .marquee-right { animation: marquee-right 32s linear infinite; }
+          .marquee-track:hover .marquee-left,
+          .marquee-track:hover .marquee-right { animation-play-state: paused; }
+        `}</style>
+
+        <motion.div
+          className="flex flex-col gap-3 w-full"
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="flex items-center justify-between mb-1">
+            <span className="section-label">Trusted By</span>
+            <span className="text-[11px] font-medium text-[var(--text-label)]">{CLIENT_LOGOS.length}+ clients worldwide</span>
+          </div>
+
+          {/* Row 1 — scrolls left */}
+          <div className="relative overflow-hidden marquee-track" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)" }}>
+            <div className="flex gap-3 marquee-left w-max">
+              {[...CLIENT_LOGOS.slice(0, 10), ...CLIENT_LOGOS.slice(0, 10)].map((logo, i) => (
+                <LogoCard key={i} logo={logo} />
+              ))}
+            </div>
+          </div>
+
+          {/* Row 2 — scrolls right */}
+          <div className="relative overflow-hidden marquee-track" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)" }}>
+            <div className="flex gap-3 marquee-right w-max">
+              {[...CLIENT_LOGOS.slice(10), ...CLIENT_LOGOS.slice(10)].map((logo, i) => (
+                <LogoCard key={i} logo={logo} />
+              ))}
+            </div>
+          </div>
+        </motion.div>
 
       </div>
     </section>
