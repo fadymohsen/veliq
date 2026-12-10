@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import type { Review } from "@/lib/reviews";
 import Image from "next/image";
 
@@ -12,13 +16,21 @@ function GoogleG() {
   );
 }
 
-function Stars({ rating }: { rating: number }) {
+function Stars({ rating, inView }: { rating: number; inView: boolean }) {
   return (
     <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill={i < rating ? "#FBBC05" : "#2a2a2a"} aria-hidden="true">
+        <motion.svg
+          key={i}
+          width="14" height="14" viewBox="0 0 24 24"
+          fill={i < rating ? "#FBBC05" : "#2a2a2a"}
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0, rotate: -30 }}
+          animate={inView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
+          transition={{ duration: 0.4, delay: 0.2 + i * 0.07, type: "spring", stiffness: 300, damping: 14 }}
+        >
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
+        </motion.svg>
       ))}
     </div>
   );
@@ -27,43 +39,96 @@ function Stars({ rating }: { rating: number }) {
 const GBP_URL = "https://maps.app.goo.gl/9auvG44ppeAoAwxW9";
 
 export default function ReviewCard({ review, clampText = true }: { review: Review; clampText?: boolean }) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const inView = useInView(cardRef, { once: true, margin: "0px 0px -40px 0px" });
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 });
+  const [hovered, setHovered] = useState(false);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLAnchorElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) / rect.width;
+    const cy = (e.clientY - rect.top) / rect.height;
+    setTilt({ x: (cy - 0.5) * -10, y: (cx - 0.5) * 10 });
+    setGlowPos({ x: cx * 100, y: cy * 100 });
+  }
+
+  function handleMouseLeave() {
+    setTilt({ x: 0, y: 0 });
+    setHovered(false);
+  }
+
   return (
-    <a
+    <motion.a
+      ref={cardRef}
       href={GBP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="relative flex flex-col rounded-2xl overflow-hidden h-full cursor-pointer transition-all duration-200 hover:border-white/20 hover:scale-[1.015]"
+      className="relative flex flex-col rounded-2xl overflow-hidden h-full cursor-pointer"
       style={{
         background: "linear-gradient(145deg, rgb(16,16,18) 0%, rgb(11,11,13) 100%)",
         border: "1px solid rgb(32,32,36)",
         textDecoration: "none",
+        transformStyle: "preserve-3d",
+        perspective: 800,
       }}
+      animate={{
+        rotateX: tilt.x,
+        rotateY: tilt.y,
+        borderColor: hovered ? "rgba(99,102,241,0.45)" : "rgb(32,32,36)",
+        boxShadow: hovered
+          ? "0 20px 60px rgba(99,102,241,0.18), 0 4px 20px rgba(0,0,0,0.5)"
+          : "0 2px 12px rgba(0,0,0,0.3)",
+      }}
+      transition={{ type: "spring", stiffness: 200, damping: 20 }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={handleMouseLeave}
     >
-      {/* Decorative quote mark */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-3 select-none font-serif leading-none"
-        style={{ fontSize: 88, color: "rgba(255,255,255,0.03)", lineHeight: 1 }}
-      >
-        &ldquo;
-      </span>
+      {/* Mouse-follow glow */}
+      {hovered && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0 rounded-2xl"
+          style={{
+            background: `radial-gradient(circle at ${glowPos.x}% ${glowPos.y}%, rgba(99,102,241,0.12) 0%, transparent 65%)`,
+            transition: "background 0.1s",
+          }}
+        />
+      )}
 
-      <div className="flex flex-col gap-4 p-6 flex-1">
+      {/* Decorative quote mark */}
+      <motion.span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-5 top-2 select-none font-serif leading-none z-0"
+        style={{ fontSize: 100, lineHeight: 1 }}
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={inView ? { opacity: 1, scale: 1 } : {}}
+        transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <span style={{ color: "rgba(99,102,241,0.08)" }}>&ldquo;</span>
+      </motion.span>
+
+      <div className="relative z-10 flex flex-col gap-4 p-6 flex-1">
         {/* Stars + date */}
         <div className="flex items-center gap-2.5">
-          <Stars rating={review.rating} />
-          <span style={{ fontSize: 11.5, color: "rgba(255,255,255,0.35)", fontWeight: 500 }}>
+          <Stars rating={review.rating} inView={inView} />
+          <motion.span
+            style={{ fontSize: 11.5, color: "rgba(255,255,255,0.35)", fontWeight: 500 }}
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
             {review.date}
-          </span>
+          </motion.span>
         </div>
 
         {/* Review text */}
-        <p
+        <motion.p
           className="flex-1"
           style={{
             fontSize: 14,
-            lineHeight: 1.75,
-            color: "rgba(255,255,255,0.72)",
+            lineHeight: 1.8,
+            color: "rgba(255,255,255,0.75)",
             ...(clampText
               ? {
                   display: "-webkit-box",
@@ -73,16 +138,24 @@ export default function ReviewCard({ review, clampText = true }: { review: Revie
                 }
               : {}),
           }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
           {review.text}
-        </p>
+        </motion.p>
       </div>
 
       {/* Divider */}
-      <div style={{ height: 1, backgroundColor: "rgb(28,28,32)", margin: "0 24px" }} />
+      <div className="relative z-10" style={{ height: 1, backgroundColor: "rgb(28,28,32)", margin: "0 24px" }} />
 
       {/* Reviewer info */}
-      <div className="flex items-center justify-between gap-3 px-6 py-4">
+      <motion.div
+        className="relative z-10 flex items-center justify-between gap-3 px-6 py-4"
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ duration: 0.5, delay: 0.5 }}
+      >
         <div className="flex items-center gap-3 min-w-0">
           {review.avatar ? (
             <Image
@@ -102,24 +175,18 @@ export default function ReviewCard({ review, clampText = true }: { review: Revie
             </span>
           )}
           <div className="flex flex-col min-w-0">
-            <span
-              className="truncate text-white"
-              style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: "-0.01em" }}
-            >
+            <span className="truncate text-white" style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: "-0.01em" }}>
               {review.name}
             </span>
             {review.subtitle && (
-              <span
-                className="truncate"
-                style={{ fontSize: 11.5, color: "rgba(255,255,255,0.38)" }}
-              >
+              <span className="truncate" style={{ fontSize: 11.5, color: "rgba(255,255,255,0.38)" }}>
                 {review.subtitle}
               </span>
             )}
           </div>
         </div>
         <GoogleG />
-      </div>
-    </a>
+      </motion.div>
+    </motion.a>
   );
 }

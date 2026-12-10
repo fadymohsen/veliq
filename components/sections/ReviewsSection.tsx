@@ -60,7 +60,7 @@ export default function ReviewsSection() {
               </div>
               <span className="text-[13px] font-semibold text-[#FBBC05]">5.0 on Google</span>
             </div>
-            <h2 className="heading-1 text-white">What our clients say</h2>
+            <h2 className="heading-1 text-white">Clients Reviews</h2>
           </div>
           <Link href="/reviews" className="btn-outline text-sm inline-flex">
             See all reviews
