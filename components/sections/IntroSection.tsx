@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
 import Image from "next/image";
 
 const EQ_FONT = "clamp(2.2rem, 4.8vw, 68px)";
@@ -81,6 +81,23 @@ function Word({ text, wordDelay, inView, color = "white", glowColor }: {
   );
 }
 
+function CountUp({ to, suffix = "", inView }: { to: number; suffix?: string; inView: boolean }) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const duration = 1400;
+    const startTime = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(Math.round(eased * to));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [inView, to]);
+  return <>{val}{suffix}</>;
+}
+
 type Logo = { name: string; src: string; scale?: number };
 
 function LogoCard({ logo }: { logo: Logo }) {
@@ -105,13 +122,32 @@ function LogoCard({ logo }: { logo: Logo }) {
 
 export default function IntroSection() {
   const ref = useRef<HTMLDivElement>(null);
+  const bentoRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
+  const bentoInView = useInView(bentoRef, { once: true, margin: "0px 0px -60px 0px" });
+
+  // Scroll progress for the whole section → equation parallax
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
+  const equationY   = useTransform(smooth, [0, 1], [30, -100]);
+  const equationScale = useTransform(smooth, [0, 0.15, 0.7, 1], [0.94, 1, 1, 0.92]);
+
+  // Scroll progress for bento section → card entrances
+  const { scrollYProgress: bentoScroll } = useScroll({ target: bentoRef, offset: ["start end", "center center"] });
+  const bentoSmooth  = useSpring(bentoScroll, { stiffness: 90, damping: 28 });
+  const leftX        = useTransform(bentoSmooth, [0, 1], [-80, 0]);
+  const leftRotate   = useTransform(bentoSmooth, [0, 1], [-3, 0]);
+  const leftOpacity  = useTransform(bentoSmooth, [0, 0.4], [0, 1]);
+  const rightX       = useTransform(bentoSmooth, [0, 1], [80, 0]);
+  const right1Opacity = useTransform(bentoSmooth, [0.1, 0.5], [0, 1]);
+  const right2Opacity = useTransform(bentoSmooth, [0.25, 0.65], [0, 1]);
 
   return (
     <section ref={ref} className="w-full bg-black section-padding">
       <div className="w-full max-w-[1440px] mx-auto flex flex-col gap-10">
 
-        {/* Equation */}
+        {/* Equation — parallax on scroll */}
+        <motion.div style={{ y: equationY, scale: equationScale }}>
         <div className="flex flex-col items-center text-center" style={{ gap: "clamp(2px,0.4vw,6px)" }}>
           <div className="flex flex-col items-center md:flex-row md:items-baseline justify-center md:flex-wrap" style={{ gap: "clamp(6px,0.9vw,14px)" }}>
             <Word text="Speed" color="var(--accent-indigo)" glowColor="rgba(99,102,241,0.4)" wordDelay={0} inView={inView} />
@@ -139,9 +175,10 @@ export default function IntroSection() {
         >
           Three forces, one outcome. Every project we take on is built on the principle that speed without precision breaks things, and precision without momentum stalls them.
         </motion.p>
+        </motion.div>
 
         {/* Bento grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div ref={bentoRef} className="grid grid-cols-1 lg:grid-cols-12 gap-3">
           {/* Manifesto */}
           <motion.div
             className="lg:col-span-7 flex flex-col justify-between gap-10"
@@ -151,10 +188,10 @@ export default function IntroSection() {
               border: "1px solid var(--border-default)",
               borderRadius: "24px",
               background: "linear-gradient(90deg, rgba(99,102,241,0.2) 0%, rgba(45,212,191,0.2) 100%)",
+              x: leftX,
+              rotate: leftRotate,
+              opacity: leftOpacity,
             }}
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="section-label">Who We Are</span>
             <p className="text-[var(--text-body-alt)] leading-[1.85]" style={{ fontSize: "clamp(0.95rem, 1.35vw, 17px)" }}>
@@ -183,14 +220,15 @@ export default function IntroSection() {
                 border: "1px solid var(--border-default)",
                 borderRadius: "24px",
                 background: "linear-gradient(90deg, rgba(168,85,247,0.2) 0%, rgba(99,102,241,0.2) 100%)",
+                x: rightX,
+                opacity: right1Opacity,
               }}
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="section-label">Happy Clients</span>
               <div className="flex items-end gap-4">
-                <span className="stat-value" style={{ fontSize: "clamp(3rem,5vw,64px)" }}>15+</span>
+                <span className="stat-value" style={{ fontSize: "clamp(3rem,5vw,64px)" }}>
+                  <CountUp to={15} suffix="+" inView={bentoInView} />
+                </span>
                 <div className="flex gap-[3px] mb-2">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="var(--accent-indigo)">
@@ -208,14 +246,15 @@ export default function IntroSection() {
                 border: "1px solid var(--border-default)",
                 borderRadius: "24px",
                 background: "linear-gradient(90deg, rgba(45,212,191,0.2) 0%, rgba(56,189,248,0.2) 100%)",
+                x: rightX,
+                opacity: right2Opacity,
               }}
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 1.48, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="section-label">Countries Served</span>
               <div className="flex items-end justify-between">
-                <span className="stat-value" style={{ fontSize: "clamp(3rem,5vw,64px)" }}>3</span>
+                <span className="stat-value" style={{ fontSize: "clamp(3rem,5vw,64px)" }}>
+                  <CountUp to={3} inView={bentoInView} />
+                </span>
                 <div className="flex flex-col items-end gap-[5px]">
                   {COUNTRIES.map((c) => (
                     <span key={c} className="text-xs font-medium text-[var(--text-label)]">{c}</span>
