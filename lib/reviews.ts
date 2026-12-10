@@ -137,5 +137,5 @@ export const REVIEWS: Review[] = [
 
 // Homepage shows the 3 most professional and trust-building reviews
 export const HOMEPAGE_REVIEWS: Review[] = REVIEWS.filter((r) =>
-  ["Window Adv", "White and Black Desert", "Abdulaziz Hussieny"].includes(r.name)
+  ["Window Adv", "White and Black Desert", "Ahmed Hamdi"].includes(r.name)
 );
