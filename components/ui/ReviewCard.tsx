@@ -112,14 +112,6 @@ export default function ReviewCard({ review, clampText = true }: { review: Revie
         {/* Stars + date */}
         <div className="flex items-center gap-2.5">
           <Stars rating={review.rating} inView={inView} />
-          <motion.span
-            style={{ fontSize: 11.5, color: "rgba(255,255,255,0.35)", fontWeight: 500 }}
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.6 }}
-          >
-            {review.date}
-          </motion.span>
         </div>
 
         {/* Review text */}
