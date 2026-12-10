@@ -171,31 +171,47 @@ export default function IntroSection() {
         <div ref={bentoRef} className="grid grid-cols-1 lg:grid-cols-12 gap-3">
           {/* Manifesto */}
           <motion.div
-            className="lg:col-span-7 flex flex-col justify-between gap-10"
+            className="lg:col-span-7 flex flex-col justify-between gap-8 relative overflow-hidden"
             style={{
-              padding: "clamp(24px,3vw,44px)",
-              minHeight: "240px",
-              border: "1px solid var(--border-default)",
-              borderRadius: "24px",
-              background: "linear-gradient(90deg, rgba(99,102,241,0.2) 0%, rgba(45,212,191,0.2) 100%)",
+              padding: "clamp(32px,4vw,56px)",
+              minHeight: "320px",
+              border: "1px solid rgba(99,102,241,0.3)",
+              borderRadius: "28px",
+              background: "linear-gradient(135deg, rgba(99,102,241,0.18) 0%, rgba(45,212,191,0.12) 60%, rgba(168,85,247,0.1) 100%)",
               x: leftX,
               rotate: leftRotate,
               opacity: leftOpacity,
             }}
           >
-            <span className="section-label">Who We Are</span>
-            <p className="text-[var(--text-body-alt)] leading-[1.85]" style={{ fontSize: "clamp(0.95rem, 1.35vw, 17px)" }}>
-              Every client gets a dedicated team that owns their digital presence,
-              thinks with them, and moves with the precision their business deserves.
-              We are not just an agency. We are your growth architecture firm.
-            </p>
-            <div className="flex flex-col gap-3">
-              <div className="divider" style={{ backgroundColor: "rgb(24,24,24)" }} />
+            {/* Decorative glow blob */}
+            <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%)" }} />
+            <div className="absolute -bottom-10 right-0 w-48 h-48 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(45,212,191,0.2) 0%, transparent 70%)" }} />
+
+            <div className="relative z-10 flex flex-col gap-6">
+              <span className="section-label">Who We Are</span>
+
+              {/* Bold headline */}
+              <p className="font-bold text-white leading-[1.15]" style={{ fontSize: "clamp(1.6rem, 2.8vw, 38px)", letterSpacing: "-0.03em" }}>
+                Not just an agency.{" "}
+                <span style={{ background: "linear-gradient(90deg, var(--accent-indigo), var(--accent-teal))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                  Your growth architecture firm.
+                </span>
+              </p>
+
+              {/* Supporting copy */}
+              <p className="text-[var(--text-body-alt)] leading-[1.8]" style={{ fontSize: "clamp(0.95rem, 1.2vw, 16px)", maxWidth: "52ch" }}>
+                Every client gets a dedicated team that owns their digital presence, thinks with them, and moves with the precision their business deserves.
+              </p>
+            </div>
+
+            {/* Footer */}
+            <div className="relative z-10 flex flex-col gap-3">
+              <div className="divider" style={{ backgroundColor: "rgba(99,102,241,0.2)" }} />
               <div className="flex items-center gap-4 flex-wrap">
                 <span className="text-[11px] font-bold text-[var(--text-label)] tracking-[0.06em]">Est. 2023</span>
                 <span className="inline-block w-6 h-px bg-[var(--border-hover)]" />
                 {SERVICES.map((s) => (
-                  <span key={s} className="text-[11px] font-semibold text-[var(--text-label)] tracking-[-0.01em]">{s}</span>
+                  <span key={s} className="text-[11px] font-semibold tracking-[-0.01em]" style={{ color: "var(--text-label)" }}>{s}</span>
                 ))}
               </div>
             </div>
@@ -217,7 +233,7 @@ export default function IntroSection() {
               <span className="section-label">Happy Clients</span>
               <div className="flex items-end gap-4">
                 <span className="stat-value" style={{ fontSize: "clamp(3rem,5vw,64px)" }}>
-                  <CountUp to={15} suffix="+" inView={bentoInView} />
+                  <CountUp to={20} suffix="+" inView={bentoInView} />
                 </span>
                 <div className="flex gap-[3px] mb-2">
                   {Array.from({ length: 5 }).map((_, i) => (
