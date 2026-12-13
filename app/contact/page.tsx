@@ -6,7 +6,7 @@ import { useState } from "react";
 const CONTACT_INFO = [
   { label: "Email",    value: "admin@veliq.co",    href: "mailto:admin@veliq.co" },
   { label: "Phone",    value: "+20 155 116 4671",  href: "tel:+201551164671" },
-  { label: "Location", value: "Cairo, Egypt",       href: null },
+  { label: "Location", value: "8 Samoiel Markos St, Shobra, Cairo, Egypt", href: "https://maps.google.com/?q=8+Samoiel+Markos+St,+Shobra,+Cairo,+Egypt" },
 ];
 
 const SOCIALS = [

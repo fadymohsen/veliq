@@ -149,16 +149,27 @@ const PAGES: Record<string, LegalPage> = {
     ],
   },
   refund: {
-    title: "Refund Policy",
-    description: "VELIQ's refund and cancellation policy for our services.",
-    lastUpdated: "June 30, 2026",
+    title: "Exchange & Refund Policy",
+    description: "VELIQ's exchange, refund, and cancellation policy for our services.",
+    lastUpdated: "December 13, 2026",
     sections: [
       {
         heading: "1. Overview",
-        body: "At VELIQ, we are committed to delivering high-quality work that meets your expectations. This Refund Policy outlines the terms and conditions under which refunds may be issued for our services.",
+        body: "At VELIQ, we are committed to delivering high-quality work that meets your expectations. This Exchange & Refund Policy outlines the conditions under which service exchanges and refunds may be issued.",
       },
       {
-        heading: "2. Deposit & Upfront Payments",
+        heading: "2. Service Exchange",
+        body: "If you are dissatisfied with the service or package you selected, you may request an exchange under the following conditions:",
+        bullets: [
+          "Exchange requests must be submitted within 7 days of project kickoff, before significant work has been completed.",
+          "You may switch to a different service of equal or greater value by paying the difference.",
+          "Switching to a lower-priced service is subject to a pro-rated adjustment; any excess already paid will be credited to your account for future use.",
+          "One exchange is permitted per project engagement. Subsequent changes may be treated as new orders.",
+          "Exchanges are not available once more than 30% of the project deliverables have been completed.",
+        ],
+      },
+      {
+        heading: "3. Deposit & Upfront Payments",
         body: "Most projects require an upfront deposit before work begins. Please note:",
         bullets: [
           "Deposits are non-refundable once work has commenced on your project.",
@@ -167,7 +178,7 @@ const PAGES: Record<string, LegalPage> = {
         ],
       },
       {
-        heading: "3. Project Cancellation",
+        heading: "4. Project Cancellation",
         body: "If you wish to cancel a project after work has begun:",
         bullets: [
           "You will be billed for all work completed up to the date of cancellation.",
@@ -177,7 +188,7 @@ const PAGES: Record<string, LegalPage> = {
         ],
       },
       {
-        heading: "4. Subscription & Support Plans",
+        heading: "5. Subscription & Support Plans",
         body: "For monthly support and maintenance plans:",
         bullets: [
           "You may cancel your subscription at any time before the next billing cycle.",
@@ -187,7 +198,7 @@ const PAGES: Record<string, LegalPage> = {
         ],
       },
       {
-        heading: "5. SEO Services",
+        heading: "6. SEO Services",
         body: "Due to the nature of SEO work:",
         bullets: [
           "SEO packages are billed on a monthly or quarterly basis as agreed in your proposal.",
@@ -197,15 +208,15 @@ const PAGES: Record<string, LegalPage> = {
         ],
       },
       {
-        heading: "6. Revision & Satisfaction",
+        heading: "7. Revision & Satisfaction",
         body: "Before requesting a refund, we encourage you to use the revision rounds included in your project agreement. We are committed to working with you until the deliverables meet the agreed-upon specifications. The number of revision rounds will be defined in your project proposal.",
       },
       {
-        heading: "7. Disputes",
+        heading: "8. Disputes",
         body: "If you believe you are entitled to a refund not covered by this policy, please contact us at admin@veliq.co. We will review your case on an individual basis and respond within 5 business days. We are committed to resolving disputes fairly and promptly.",
       },
       {
-        heading: "8. How to Request a Refund",
+        heading: "9. How to Request a Refund or Exchange",
         body: "To request a refund, please:",
         bullets: [
           "Send an email to admin@veliq.co with the subject line \"Refund Request\".",
@@ -214,7 +225,7 @@ const PAGES: Record<string, LegalPage> = {
         ],
       },
       {
-        heading: "9. Changes to This Policy",
+        heading: "10. Changes to This Policy",
         body: "We reserve the right to update this Refund Policy at any time. Changes will be posted on this page with an updated revision date. The policy in effect at the time of your purchase will apply to that transaction.",
       },
     ],

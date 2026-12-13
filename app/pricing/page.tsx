@@ -3,6 +3,59 @@
 import { useState, useRef } from "react";
 import Footer from "@/components/sections/Footer";
 
+type PricingPlan = { name: string; egp: string; usd: string; features: string[]; slug: string; highlight?: boolean };
+
+function PricingGroup({ title, plans, suffix = "" }: { title: string; plans: PricingPlan[]; suffix?: string }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="text-white font-semibold" style={{ fontSize: 15, letterSpacing: "-0.02em" }}>{title}</h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {plans.map((plan) => (
+          <div
+            key={plan.slug}
+            className="flex flex-col gap-4 rounded-2xl p-5"
+            style={{
+              backgroundColor: plan.highlight ? "rgba(99,102,241,0.08)" : "rgb(10,10,10)",
+              border: `1px solid ${plan.highlight ? "rgba(99,102,241,0.3)" : "rgb(22,22,22)"}`,
+            }}
+          >
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-white font-semibold" style={{ fontSize: 14 }}>{plan.name}</span>
+                {plan.highlight && (
+                  <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full" style={{ backgroundColor: "rgba(99,102,241,0.2)", color: "rgb(99,102,241)" }}>Popular</span>
+                )}
+              </div>
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="text-white font-bold" style={{ fontSize: "clamp(1.3rem,2.5vw,1.6rem)", letterSpacing: "-0.04em" }}>
+                  {plan.egp} <span style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", fontWeight: 500 }}>EGP{suffix}</span>
+                </span>
+                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>≈ ${plan.usd} USD{suffix}</span>
+              </div>
+            </div>
+            <ul className="flex flex-col gap-1.5">
+              {plan.features.map((f) => (
+                <li key={f} className="flex items-start gap-2" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.5)" }}>
+                  <svg className="shrink-0 mt-0.5" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgb(99,102,241)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={`/checkout/${plan.slug}`}
+              className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-full text-white font-semibold transition-all hover:brightness-110"
+              style={{ fontSize: 13, padding: "9px 0", backgroundColor: plan.highlight ? INDIGO : "rgb(22,22,22)" }}
+            >
+              Select Plan
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const SERVICES = [
   "Website Development",
   "Mobile Application",
@@ -123,6 +176,85 @@ export default function PricingPage() {
             Simple, transparent pricing. No hidden fees. We recommend the right tier after a free discovery meeting.
           </p>
         </div>
+
+        {/* Pricing Tables */}
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2 text-center">
+            <h2 className="text-white font-bold" style={{ fontSize: "clamp(1.3rem, 2.5vw, 1.8rem)", letterSpacing: "-0.03em" }}>Transparent Pricing</h2>
+            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)" }}>Prices in Egyptian Pounds · USD equivalent shown for reference · Rate ≈ 1 USD = 50 EGP</p>
+          </div>
+
+          {/* Website Packages */}
+          <PricingGroup
+            title="Website Packages"
+            plans={[
+              { name: "Simple Website", egp: "2,500 – 5,000", usd: "50 – 100", features: ["Up to 5 pages", "Responsive design", "Contact form", "Basic SEO setup"], slug: "simple-website" },
+              { name: "Portfolio Website", egp: "5,000 – 10,000", usd: "100 – 200", features: ["Custom portfolio layout", "Project showcase gallery", "Animated transitions", "Mobile-first design"], slug: "portfolio-website" },
+              { name: "E-Commerce Website", egp: "10,000 – 15,000", usd: "200 – 300", features: ["Product catalog & management", "Shopping cart & checkout", "Payment gateway integration", "Order management"], slug: "ecommerce-website", highlight: true },
+              { name: "Services & Store", egp: "15,000 – 20,000", usd: "300 – 400", features: ["Service listings & booking", "Online payments & invoicing", "Integrated store", "Admin dashboard"], slug: "services-and-store" },
+            ]}
+          />
+
+          {/* Website + Hosting */}
+          <PricingGroup
+            title="Website Packages + Hosting & Domain"
+            plans={[
+              { name: "Simple + Hosting", egp: "4,500 – 7,000", usd: "90 – 140", features: ["Up to 5 pages", "Responsive design", "Contact form", "Basic SEO setup", "Domain & hosting included"], slug: "simple-website-hosting" },
+              { name: "Portfolio + Hosting", egp: "10,000 – 16,000", usd: "200 – 320", features: ["Custom portfolio layout", "Project gallery", "Animated transitions", "Domain & hosting included"], slug: "portfolio-website-hosting" },
+              { name: "E-Commerce + Hosting", egp: "18,000 – 25,000", usd: "360 – 500", features: ["Full e-commerce setup", "Payment gateway", "Order management", "Domain & hosting included"], slug: "ecommerce-website-hosting", highlight: true },
+              { name: "Services & Store + Hosting", egp: "25,000 – 35,000", usd: "500 – 700", features: ["Full services & store setup", "Online payments", "Admin dashboard", "Domain & hosting included"], slug: "services-and-store-hosting" },
+            ]}
+          />
+
+          {/* Maintenance */}
+          <PricingGroup
+            title="Website Maintenance Plans"
+            suffix="/month"
+            plans={[
+              { name: "Basic Support", egp: "500 – 2,000", usd: "10 – 40", features: ["Bug fixing & patches", "Content edits on request", "Uptime monitoring", "Technical guidance"], slug: "basic-support" },
+              { name: "Basic + SEO", egp: "2,000 – 5,000", usd: "40 – 100", features: ["Everything in Basic", "Technical SEO audits", "On-page optimization", "Core Web Vitals fixes"], slug: "basic-support-seo" },
+              { name: "Professional Support", egp: "5,000 – 8,000", usd: "100 – 160", features: ["Full implementation", "New page design & build", "Priority response", "Fast delivery"], slug: "professional-support", highlight: true },
+              { name: "Professional + SEO", egp: "8,000 – 12,000", usd: "160 – 240", features: ["Everything in Professional", "SEO issue fixing", "Core Web Vitals", "On-page SEO corrections"], slug: "professional-seo" },
+            ]}
+          />
+
+          {/* SEO */}
+          <div className="flex flex-col gap-3">
+            <h3 className="text-white font-semibold" style={{ fontSize: 15, letterSpacing: "-0.02em" }}>SEO Service</h3>
+            <div
+              className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 rounded-2xl p-6"
+              style={{ backgroundColor: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.25)" }}
+            >
+              <div className="flex flex-col gap-2">
+                <span className="text-white font-semibold" style={{ fontSize: 15 }}>SEO Package — 3-Month Engagement</span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-white font-bold" style={{ fontSize: "clamp(1.6rem,3vw,2rem)", letterSpacing: "-0.04em" }}>35,000 <span style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", fontWeight: 500 }}>EGP</span></span>
+                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.35)" }}>≈ $700 USD</span>
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+                  {["Keyword Research & Strategy", "On-Page SEO", "Technical SEO", "Off-Page & Backlinks", "AI & Answer Optimization", "Monthly Reports"].map(f => (
+                    <span key={f} style={{ fontSize: 12.5, color: "rgba(255,255,255,0.5)" }}>✓ {f}</span>
+                  ))}
+                </div>
+              </div>
+              <a
+                href="/checkout/seo-package"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-white font-semibold text-sm transition-all hover:brightness-110"
+                style={{ backgroundColor: INDIGO, whiteSpace: "nowrap" }}
+              >
+                Get Started
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div className="text-center" style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>
+            All prices are estimates. Exact quote provided after a free discovery call. Exchange rates are approximate.
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="h-px" style={{ backgroundColor: "rgb(22,22,22)" }} />
 
         {/* Form */}
         {status === "success" ? (

@@ -10,8 +10,9 @@ const MENU_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: "Privacy Policy",      href: "/legal/privacy" },
-  { label: "Terms & Conditions",  href: "/legal/terms" },
+  { label: "Privacy Policy",           href: "/legal/privacy" },
+  { label: "Terms & Conditions",       href: "/legal/terms" },
+  { label: "Exchange & Refund Policy", href: "/legal/refund" },
 ];
 
 const SOCIAL_LINKS = [
@@ -79,7 +80,9 @@ export default function Footer() {
             >
               +20 155 116 4671
             </a>
-
+            <span className="text-sm text-[var(--text-body-light)]">
+              8 Samoiel Markos St, Shobra<br />Cairo, Egypt
+            </span>
           </div>
 
           <BackToTopButton />
