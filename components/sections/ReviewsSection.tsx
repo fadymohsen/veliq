@@ -12,7 +12,7 @@ const AUTO_MS = 5000;
 function ScrollCard({ review, index }: { review: import("@/lib/reviews").Review; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   // Offset margin progressively so card 0 triggers first, then 1, then 2
-  const margin = `0px 0px -${80 + index * 60}px 0px`;
+  const margin = `0px 0px -${80 + index * 60}px 0px` as `${number}px ${number}px ${number}px ${number}px`;
   const inView = useInView(ref, { once: true, margin });
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end center"] });
