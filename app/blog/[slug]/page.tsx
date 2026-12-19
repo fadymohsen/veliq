@@ -63,16 +63,20 @@ function slugify(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
-function renderLinks(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+function renderInline(text: string): React.ReactNode[] {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
-    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (match) {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
       return (
-        <Link key={i} href={match[2]} className="text-[rgb(99,102,241)] hover:underline transition-colors">
-          {match[1]}
+        <Link key={i} href={linkMatch[2]} className="text-[rgb(99,102,241)] hover:underline transition-colors">
+          {linkMatch[1]}
         </Link>
       );
+    }
+    const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+    if (boldMatch) {
+      return <strong key={i} className="text-white font-semibold">{boldMatch[1]}</strong>;
     }
     return part;
   });
@@ -92,20 +96,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: post.metaTitle ?? post.title,
     description: post.excerpt,
     alternates: { canonical: `https://www.veliq.co/blog/${slug}` },
+    robots: { index: true, follow: true, googleBot: { "max-snippet": -1, "max-image-preview": "large" as const, "max-video-preview": -1 } },
     openGraph: {
-      title: `${post.title} — VELIQ Blog`,
+      title: post.title,
       description: post.excerpt,
       url: `https://www.veliq.co/blog/${slug}`,
       type: "article",
-      publishedTime: post.date,
-      images: [{ url: `/blog/${slug}/opengraph-image`, width: 1200, height: 630 }],
+      publishedTime: post.dateISO ?? post.date,
+      modifiedTime: post.dateISO ?? post.date,
+      section: post.category,
+      images: [{ url: `/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} — VELIQ Blog`,
+      title: post.title,
       description: post.excerpt,
       images: [`/blog/${slug}/opengraph-image`],
     },
@@ -131,12 +138,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <main className="bg-black min-h-screen pt-16">
-      <JsonLd data={articleSchema({ ...post, author: post.author })} />
-      <JsonLd data={breadcrumbSchema([
-        { name: "Home", url: "https://www.veliq.co" },
-        { name: "Blog", url: "https://www.veliq.co/blog" },
-        { name: post.title, url: `https://www.veliq.co/blog/${post.slug}` },
-      ])} />
+      {post.customSchema ? (
+        <JsonLd data={post.customSchema} />
+      ) : (
+        <>
+          <JsonLd data={articleSchema({ ...post, author: post.author })} />
+          <JsonLd data={breadcrumbSchema([
+            { name: "Home", url: "https://www.veliq.co" },
+            { name: "Blog", url: "https://www.veliq.co/blog" },
+            { name: post.title, url: `https://www.veliq.co/blog/${post.slug}` },
+          ])} />
+        </>
+      )}
 
       <div className="section-padding max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-x-16 gap-y-12">
 
@@ -243,34 +256,101 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               } else if (block.startsWith("### ")) {
                 const text = block.replace("### ", "");
                 elements.push(
-                  <div key={i} className="flex items-start gap-3" style={{ marginTop: "12px" }}>
-                    <span
-                      className="shrink-0 flex items-center justify-center rounded-full font-bold"
-                      style={{
-                        width: "22px",
-                        height: "22px",
-                        minWidth: "22px",
-                        backgroundColor: "rgba(99,102,241,0.12)",
-                        border: "1px solid rgba(99,102,241,0.25)",
-                        fontSize: "11px",
-                        color: "rgb(99,102,241)",
-                        marginTop: "2px",
-                      }}
-                    >
-                      Q
-                    </span>
-                    <h3 className="text-white" style={{ fontSize: "16px", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.5 }}>
-                      {text}
-                    </h3>
+                  <h3 key={i} className="text-white" style={{ fontSize: "17px", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.4, marginTop: "16px" }}>
+                    {text}
+                  </h3>
+                );
+              } else if (block.startsWith(">")) {
+                const lines = block.split("\n").map((l) => l.replace(/^>\s?/, ""));
+                elements.push(
+                  <div
+                    key={i}
+                    className="flex flex-col gap-2.5 rounded-[14px] p-5"
+                    style={{ background: "rgba(99,102,241,0.04)", borderLeft: "3px solid rgba(99,102,241,0.4)", border: "1px solid rgba(99,102,241,0.15)", borderLeftWidth: "3px", marginTop: "8px" }}
+                  >
+                    {lines.map((line, j) =>
+                      line.startsWith("- ") ? (
+                        <div key={j} className="flex items-start gap-2.5">
+                          <span style={{ color: "rgb(99,102,241)", flexShrink: 0, marginTop: "3px", fontSize: "12px" }}>—</span>
+                          <span style={{ fontSize: "15px", color: "rgb(170,170,170)", lineHeight: 1.65 }}>{renderInline(line.slice(2))}</span>
+                        </div>
+                      ) : (
+                        <p key={j} className="text-white font-semibold" style={{ fontSize: "15px", letterSpacing: "-0.01em", margin: 0 }}>
+                          {renderInline(line)}
+                        </p>
+                      )
+                    )}
                   </div>
                 );
+              } else if (block.startsWith("|")) {
+                const rows = block.split("\n").filter((l) => !/^\|[-| ]+\|$/.test(l));
+                const parseRow = (row: string) => row.split("|").slice(1, -1).map((c) => c.trim());
+                const headers = parseRow(rows[0]);
+                const dataRows = rows.slice(1);
+                elements.push(
+                  <div key={i} className="overflow-x-auto rounded-[12px]" style={{ marginTop: "8px", border: "1px solid rgb(28,28,28)" }}>
+                    <table className="w-full text-left border-collapse" style={{ fontSize: "14px" }}>
+                      <thead>
+                        <tr style={{ borderBottom: "1px solid rgb(40,40,40)", background: "rgb(14,14,14)" }}>
+                          {headers.map((h, j) => (
+                            <th key={j} className="text-white" style={{ padding: "10px 14px", fontWeight: 600, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
+                              {renderInline(h)}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {dataRows.map((row, j) => {
+                          const cells = parseRow(row);
+                          return (
+                            <tr key={j} style={{ borderBottom: j < dataRows.length - 1 ? "1px solid rgb(28,28,28)" : "none" }}>
+                              {cells.map((cell, k) => (
+                                <td key={k} className="text-[rgb(170,170,170)]" style={{ padding: "10px 14px", lineHeight: 1.6, verticalAlign: "top" }}>
+                                  {renderInline(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              } else if (block.startsWith("- ")) {
+                const items = block.split("\n").map((l) => l.replace(/^- /, ""));
+                elements.push(
+                  <ul key={i} className="flex flex-col gap-2.5" style={{ marginTop: "4px", paddingLeft: "2px" }}>
+                    {items.map((item, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <span style={{ color: "rgb(99,102,241)", marginTop: "10px", flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: "rgb(99,102,241)", display: "inline-block" }} />
+                        <span style={{ fontSize: "17px", fontWeight: 400, lineHeight: 1.75, color: "rgb(180,180,180)" }}>{renderInline(item)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              } else if (/^\d+\. /.test(block)) {
+                const items = block.split("\n").map((l) => l.replace(/^\d+\. /, ""));
+                elements.push(
+                  <ol key={i} className="flex flex-col gap-2.5" style={{ marginTop: "4px", paddingLeft: "2px" }}>
+                    {items.map((item, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <span className="shrink-0 flex items-center justify-center rounded-full font-bold" style={{ width: "22px", height: "22px", minWidth: "22px", background: "rgba(99,102,241,0.12)", border: "1px solid rgba(99,102,241,0.3)", fontSize: "11px", color: "rgb(99,102,241)", marginTop: "3px" }}>
+                          {j + 1}
+                        </span>
+                        <span style={{ fontSize: "17px", fontWeight: 400, lineHeight: 1.75, color: "rgb(180,180,180)" }}>{renderInline(item)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                );
               } else {
+                const isFirst = i === 0;
                 elements.push(
                   <p
                     key={i}
+                    className={isFirst ? "post-short-answer" : undefined}
                     style={{ fontSize: "17px", fontWeight: 400, letterSpacing: "-0.01em", lineHeight: 1.75, color: "rgb(180,180,180)" }}
                   >
-                    {renderLinks(block)}
+                    {renderInline(block)}
                   </p>
                 );
               }

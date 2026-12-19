@@ -1,43 +1,70 @@
-# All crawlers (search engines, AI agents, bots)
+# robots.txt — www.veliq.co
+# Proposed by VELIQ SEO, December 2026. Replaces the Cloudflare-managed file.
+# Principle: search engines and AI *search/answer* fetchers are welcome;
+# AI *model-training* crawlers are opted out (a business choice — delete that
+# group if you want to allow training too).
+
+# Content signals (Cloudflare convention): allow search and AI answers that
+# reference/link us; opt out of model training.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
-Disallow: /checkout/
 Disallow: /api/
+Disallow: /checkout/
 Disallow: /studio/
 Disallow: /cdn-cgi/
 
-# Explicitly allow major AI crawlers
-User-agent: GPTBot
-Allow: /
-
+# --- AI search & user-initiated fetchers: ALLOWED -------------------------
+# These are what ChatGPT, Claude, Perplexity and Google's agents use to find,
+# cite or open our pages when a user asks about us. Blocking them removes
+# VELIQ from AI answers. (A bot that matches its own group ignores the *
+# group, so the private paths are repeated here.)
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Agent
+User-agent: MistralAI-User
+User-agent: meta-externalfetcher
+User-agent: Amzn-User
 Allow: /
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /studio/
+Disallow: /cdn-cgi/
 
-User-agent: Gemini-Web
-Allow: /
+# --- AI model-training crawlers: OPTED OUT --------------------------------
+# Note: Google-Extended does NOT affect Google Search or AI Overviews/AI Mode
+# (those use Googlebot). Applebot-Extended does not affect Siri/Spotlight
+# search (those use Applebot).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: MistralAI-Training
+User-agent: Diffbot
+User-agent: omgili
+User-agent: Google-CloudVertexBot
+User-agent: KimiBot
+User-agent: Cotoyogi
+User-agent: ICC-Crawler
+Disallow: /
 
-User-agent: GoogleBot
-Allow: /
-
-User-agent: Googlebot-Image
-Allow: /
-
-User-agent: AhrefsBot
-Allow: /
-
-User-agent: SemrushBot
-Allow: /
+# --- Low-value / scraper bots: BLOCKED ------------------------------------
+User-agent: SemrushBot-SWA
+User-agent: magpie-crawler
+User-agent: FishBot
+User-agent: FireCrawl
+User-agent: FirecrawlAgent
+Disallow: /
 
 Sitemap: https://www.veliq.co/sitemap.xml

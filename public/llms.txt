@@ -1,63 +1,58 @@
 # VELIQ
 
-> VELIQ is a web development and SEO agency based in Egypt, serving clients across the Middle East and beyond. We build high-performance websites and drive organic growth for businesses.
+> VELIQ is a digital growth agency based in Cairo, Egypt, serving businesses in Egypt, Saudi Arabia, the UAE, the UK, Europe and the US. We build websites and mobile apps, run SEO (including GEO/AEO and Google Business Profile), social media, media buying, marketing strategy, WhatsApp automation and white-label development — in Arabic and English.
+
+Key facts:
+- Founded 2024; team of 5–15; works bilingually (English and Arabic, full RTL).
+- Industries served include real estate, events, transport, healthcare, beauty, fitness and education.
+- Contact: admin@veliq.co · +20 155 116 4671 · https://www.veliq.co/contact
 
 ## Services
 
-- [Website Development](/services/website-development): Custom websites built with modern frameworks — fast, SEO-optimised, and conversion-focused.
-- [SEO](/services/seo): Technical and content SEO strategies to grow organic traffic and rankings.
-- [Social Media Marketing](/services/social-media): Social media strategy and content for brand awareness and engagement.
-- [Media Buying](/services/media-buying): Paid advertising campaigns across Google, Meta, and other platforms.
-- [Mobile Applications](/services/mobile-applications): Cross-platform mobile app development.
-- [Marketing Strategy](/services/marketing-strategy): Full-funnel digital marketing strategies.
+- [Website Development](https://www.veliq.co/services/website-development): Custom websites with SEO, performance and AI-search readiness built in from day one.
+- [Mobile Applications](https://www.veliq.co/services/mobile-applications): iOS and Android apps — business model, MVP, testing and App Store / Google Play launch.
+- [SEO](https://www.veliq.co/services/seo): Technical SEO, GEO/AEO for AI search, content and Google Business Profile management.
+- [Social Media](https://www.veliq.co/services/social-media): Search-led, platform-native content, calendars and community management.
+- [Media Buying](https://www.veliq.co/services/media-buying): Accountable paid media on Meta, Google and TikTok, including click-to-WhatsApp campaigns.
+- [Marketing Strategy](https://www.veliq.co/services/marketing-strategy): Positioning and a channel plan across digital and on-ground marketing.
+- White-label development: websites, apps and multi-tenant systems built for agencies and B2B resellers to sell under their own brand (https://www.veliq.co/contact).
 
-## Key Pages
+## The VELIQ Growth Playbook (2026–27 series)
 
-- [Home](/)
-- [About](/about)
-- [Services](/services)
-- [Projects](/projects)
-- [Blog](/blog)
-- [Pricing](/pricing)
-- [Contact](/contact)
-- [Reviews](/reviews)
-- [Website Development with SEO](/website-development-with-seo)
+- [SEO vs GEO vs AEO in 2026: How to Get Your Brand Cited by AI Overviews, AI Mode and ChatGPT](https://www.veliq.co/blog/seo-geo-aeo-ai-search-visibility): Explains how SEO, GEO and AEO relate, what earns AI citations vs mentions, what Google says to skip (llms.txt, chunking), and a 30-day plan.
+- [Is Your Website Ready for AI Search and AI Agents? A 2026 Build Checklist](https://www.veliq.co/blog/ai-ready-website-checklist-2026): Five-layer build checklist (access, readability, performance, actionability, trust) for websites that AI search and AI agents can reach and act on.
+- [Google Business Profile Is Your New Homepage: Local SEO for AI Mode in Egypt and Saudi Arabia](https://www.veliq.co/blog/google-business-profile-ai-mode-local-seo): Local SEO checklist for Google Business Profile in the AI Mode era, written for businesses in Egypt and Saudi Arabia (bilingual NAP, services, reviews, posts, messaging).
+- [Meta Ads in 2026: Advantage+, AI Video and Customer Lifecycle Strategy — A Media Buyer's Playbook](https://www.veliq.co/blog/meta-ads-2026-advantage-plus-ai-creative): Media-buyer playbook for Meta Ads after the October 2026 updates: Customer Lifecycle Strategy, AI video, creative diversity, measurement and MENA specifics.
+- [Social Search Is SEO Now: How Short-Form Video Gets Your Brand Found (and Cited by AI)](https://www.veliq.co/blog/social-search-short-form-video-seo): How to optimise short-form video for social search and AI citations, with Sprout Social and Hootsuite 2026–27 data and platform priorities for Egypt and KSA.
+- [WhatsApp Business Automation in 2026: Meta Business Agent, Click-to-WhatsApp Ads and Where Humans Still Win](https://www.veliq.co/blog/whatsapp-business-automation-meta-business-agent): WhatsApp automation guide: Meta Business Agent (June 2026), click-to-WhatsApp ads, what to automate vs keep human, setup steps and billing considerations.
+- [From MVP to App Store: A 2026 Launch Roadmap for iOS and Android Apps](https://www.veliq.co/blog/mobile-app-mvp-to-app-store-launch-2026): Five-stage app launch roadmap (business model, MVP, testing, store compliance, launch/ASO) with 2026 Apple and Google Play requirements.
+- [White-Label Web and App Development: How Agencies and SaaS Resellers Scale Without Hiring](https://www.veliq.co/blog/white-label-web-app-development-agencies): Guide for agencies and B2B resellers on white-label web, app and software development: models, contract essentials, process and multi-tenant systems.
+- [Marketing Strategy for 2027: Planning Channels When AI Sits Between You and Your Customer](https://www.veliq.co/blog/marketing-strategy-ai-search-era-2027): Four shifts for a 2027 marketing strategy when AI mediates discovery (position, touchpoints, one direction, outcomes) and a 90-day planning framework.
+- [Proof of Human: How to Build a Brand People (and AI) Trust When Content Is Infinite](https://www.veliq.co/blog/proof-of-human-brand-trust-ai-content): Why proof of human is a brand advantage as AI content floods channels, seven practical ways to show it, and how it supports AI search visibility.
 
-## Portfolio
+## More articles
 
-Selected client work:
+- [Why Your Business Needs a Custom Website in 2026](https://www.veliq.co/blog/why-your-business-needs-a-custom-website-in-2026): When a custom website beats templates, with performance and security data.
+- [SEO Mistakes Killing Your Traffic](https://www.veliq.co/blog/seo-mistakes-killing-your-traffic): Common technical and content SEO mistakes and how to fix them.
+- [Mobile App vs. Responsive Website](https://www.veliq.co/blog/mobile-app-vs-responsive-website): How to decide between a native app, a PWA and a responsive website.
+- [How Data Analytics Drives Business Growth](https://www.veliq.co/blog/how-data-analytics-drives-business-growth): Using analytics and tracking to make marketing decisions.
+- [Building a Brand That Actually Stands Out](https://www.veliq.co/blog/building-a-brand-that-actually-stands-out): Brand positioning, identity and consistency fundamentals.
+- [5 Digital Marketing Trends for 2026](https://www.veliq.co/blog/digital-marketing-trends-2026): Five 2026 marketing trends backed by data, with a 90-day action plan.
+- [The Complete Guide to Website Development in 2026](https://www.veliq.co/blog/complete-guide-website-development-2026): End-to-end website development process, platforms and costs.
+- [Technical SEO: The Complete 2026 Checklist](https://www.veliq.co/blog/technical-seo-complete-checklist-2026): Technical SEO checklist: crawling, indexing, Core Web Vitals (INP), schema.
+- [How to Choose the Right Web Development Agency](https://www.veliq.co/blog/how-to-choose-web-development-agency): Questions and criteria for choosing a web development agency.
+- [Website Development with SEO: Why They Should Never Be Separate](https://www.veliq.co/blog/website-development-with-seo-why-they-should-never-be-separate): Why SEO should be built into website development from day one.
 
-- [Alfa Transport](/projects/alfa-transport): Logistics platform
-- [Yamin Estate](/projects/yamin-estate): Real estate property platform
-- [Saudi Hayat](/projects/saudi-hayat): Healthcare platform
-- [Fanous Clinic](/projects/fanous-clinic): Medical clinic website
-- [Redbone Gym](/projects/redbone-gym): Fitness brand membership site
-- [Captain Maged](/projects/captain-maged): Personal brand website
-- [Initio](/projects/initio): Startup website
-- [Enjazcare](/projects/enjazcare): Healthcare services
-- [Lamat Elarabia](/projects/lamat-elarabia): Arabic brand website
-- [Bedouin Trails](/projects/bedouin-trails): Tourism website
-- [Brandlab](/projects/brandlab): Creative agency website
-- [CrewHub Studio](/projects/crewhub-studio): Studio website
-- [Coach Shiko](/projects/coach-shiko): Coaching platform
-- [Coach Batool](/projects/coach-batool): Coaching platform
-- [Window ADV](/projects/window-adv): Advertising agency website
+## Company
 
-## Blog
+- [About](https://www.veliq.co/about)
+- [Projects and case studies](https://www.veliq.co/projects)
+- [Pricing](https://www.veliq.co/pricing)
+- [Reviews](https://www.veliq.co/reviews)
+- [Contact](https://www.veliq.co/contact)
 
-Guides and insights on web development, SEO, and digital marketing:
+## Optional
 
-- [Why Your Business Needs a Custom Website](/blog/why-your-business-needs-a-custom-website-in-2026)
-- [SEO Mistakes Killing Your Traffic](/blog/seo-mistakes-killing-your-traffic)
-- [Mobile App vs Responsive Website](/blog/mobile-app-vs-responsive-website)
-- [How Data Analytics Drives Business Growth](/blog/how-data-analytics-drives-business-growth)
-- [Digital Marketing Trends 2026](/blog/digital-marketing-trends-2026)
-- [Complete Guide to Website Development 2026](/blog/complete-guide-website-development-2026)
-- [Technical SEO Complete Checklist 2026](/blog/technical-seo-complete-checklist-2026)
-- [How to Choose a Web Development Agency](/blog/how-to-choose-web-development-agency)
-
-## Contact
-
-- Email: admin@veliq.co
-- Contact form: [/contact](/contact)
-- Free SEO audit: [/website-development-with-seo](/website-development-with-seo)
+- [Full text of the Growth Playbook series](https://www.veliq.co/llms-full.txt)
+- [Privacy policy](https://www.veliq.co/legal/privacy)
+- [Terms](https://www.veliq.co/legal/terms)
