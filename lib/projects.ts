@@ -538,6 +538,7 @@ export const PROJECTS: Project[] = [
     client: "Brandlab",
     year: "2026",
     url: "https://www.brandlabagency.co",
+    noEmbed: true,
     description: "Brandlab creates polished video content for fitness brands, life coaches, and startups worldwide but had no website of their own. VELIQ built the site from scratch with UX as the core focus, then layered in SEO a month after launch.",
     preview: "/uploads/brandlab-screen.webp",
     problemHeading: "Brandlab made other brands look incredible. Their own brand had no website at all.",
