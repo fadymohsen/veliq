@@ -114,18 +114,14 @@ export default function AboutPage() {
           <motion.div {...fadeUp(0)} animate={heroIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}>
             <Label>About VELIQ</Label>
           </motion.div>
-          <div style={{ overflow: "hidden" }}>
-            <motion.h1
-              className="text-white"
-              style={{ fontSize: "clamp(3.5rem,7.5vw,6.9rem)", fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 1.05 }}
-              initial={{ y: "100%" }} animate={heroIn ? { y: 0 } : {}}
-              transition={{ duration: 0.85, delay: 0.08, ease }}
-            >
-              Precision at the
-              <br />
-              Speed of Ambition.
-            </motion.h1>
-          </div>
+          <h1
+            className="text-white"
+            style={{ fontSize: "clamp(3.5rem,7.5vw,6.9rem)", fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 1.05 }}
+          >
+            Precision at the
+            <br />
+            Speed of Ambition.
+          </h1>
           <motion.p
             style={{ fontSize: "clamp(1rem,1.5vw,18px)", color: "rgb(140,140,140)", lineHeight: 1.75, maxWidth: "52ch" }}
             initial={{ opacity: 0, y: 16 }} animate={heroIn ? { opacity: 1, y: 0 } : {}}
