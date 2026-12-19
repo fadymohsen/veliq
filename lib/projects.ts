@@ -295,6 +295,7 @@ export const PROJECTS: Project[] = [
     client: "Coach Batool",
     year: "2026",
     url: "https://www.coachbatool.com",
+    noEmbed: true,
     description: "Coach Batool built a following of more than 400,000 on Instagram but had no website. VELIQ built the site and the transaction infrastructure behind it.",
     preview: "/uploads/coach-batool-screen.webp",
     problemHeading: "Coach Batool had the audience. She didn't have the infrastructure.",
