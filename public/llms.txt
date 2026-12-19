@@ -1,26 +1,63 @@
 # VELIQ
 
-> VELIQ is a global boutique web development and SEO agency operating across Egypt, Saudi Arabia, UAE, and the United States.
+> VELIQ is a web development and SEO agency based in Egypt, serving clients across the Middle East and beyond. We build high-performance websites and drive organic growth for businesses.
 
 ## Services
 
-- [Website Development](https://www.veliq.co/services/website-development): Custom website design and development with SEO built in from day one.
-- [Website Support](https://www.veliq.co/services/website-support): Ongoing maintenance, updates, and technical support for existing websites.
-- [SEO](https://www.veliq.co/services/seo): Technical SEO, on-page optimization, and content strategy to drive organic growth.
+- [Website Development](/services/website-development): Custom websites built with modern frameworks — fast, SEO-optimised, and conversion-focused.
+- [SEO](/services/seo): Technical and content SEO strategies to grow organic traffic and rankings.
+- [Social Media Marketing](/services/social-media): Social media strategy and content for brand awareness and engagement.
+- [Media Buying](/services/media-buying): Paid advertising campaigns across Google, Meta, and other platforms.
+- [Mobile Applications](/services/mobile-applications): Cross-platform mobile app development.
+- [Marketing Strategy](/services/marketing-strategy): Full-funnel digital marketing strategies.
 
-## Pages
+## Key Pages
 
-- [Home](https://www.veliq.co/)
-- [About](https://www.veliq.co/about)
-- [Services](https://www.veliq.co/services)
-- [Projects](https://www.veliq.co/projects)
-- [Blog](https://www.veliq.co/blog)
-- [Pricing](https://www.veliq.co/pricing)
-- [Contact](https://www.veliq.co/contact)
-- [Reviews](https://www.veliq.co/reviews)
-- [Website Development with SEO](https://www.veliq.co/website-development-with-seo)
+- [Home](/)
+- [About](/about)
+- [Services](/services)
+- [Projects](/projects)
+- [Blog](/blog)
+- [Pricing](/pricing)
+- [Contact](/contact)
+- [Reviews](/reviews)
+- [Website Development with SEO](/website-development-with-seo)
+
+## Portfolio
+
+Selected client work:
+
+- [Alfa Transport](/projects/alfa-transport): Logistics platform
+- [Yamin Estate](/projects/yamin-estate): Real estate property platform
+- [Saudi Hayat](/projects/saudi-hayat): Healthcare platform
+- [Fanous Clinic](/projects/fanous-clinic): Medical clinic website
+- [Redbone Gym](/projects/redbone-gym): Fitness brand membership site
+- [Captain Maged](/projects/captain-maged): Personal brand website
+- [Initio](/projects/initio): Startup website
+- [Enjazcare](/projects/enjazcare): Healthcare services
+- [Lamat Elarabia](/projects/lamat-elarabia): Arabic brand website
+- [Bedouin Trails](/projects/bedouin-trails): Tourism website
+- [Brandlab](/projects/brandlab): Creative agency website
+- [CrewHub Studio](/projects/crewhub-studio): Studio website
+- [Coach Shiko](/projects/coach-shiko): Coaching platform
+- [Coach Batool](/projects/coach-batool): Coaching platform
+- [Window ADV](/projects/window-adv): Advertising agency website
+
+## Blog
+
+Guides and insights on web development, SEO, and digital marketing:
+
+- [Why Your Business Needs a Custom Website](/blog/why-your-business-needs-a-custom-website-in-2026)
+- [SEO Mistakes Killing Your Traffic](/blog/seo-mistakes-killing-your-traffic)
+- [Mobile App vs Responsive Website](/blog/mobile-app-vs-responsive-website)
+- [How Data Analytics Drives Business Growth](/blog/how-data-analytics-drives-business-growth)
+- [Digital Marketing Trends 2026](/blog/digital-marketing-trends-2026)
+- [Complete Guide to Website Development 2026](/blog/complete-guide-website-development-2026)
+- [Technical SEO Complete Checklist 2026](/blog/technical-seo-complete-checklist-2026)
+- [How to Choose a Web Development Agency](/blog/how-to-choose-web-development-agency)
 
 ## Contact
 
 - Email: admin@veliq.co
-- Website: https://www.veliq.co
+- Contact form: [/contact](/contact)
+- Free SEO audit: [/website-development-with-seo](/website-development-with-seo)

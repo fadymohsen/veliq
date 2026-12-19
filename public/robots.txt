@@ -1,8 +1,43 @@
+# All crawlers (search engines, AI agents, bots)
 User-agent: *
 Allow: /
 Disallow: /checkout/
 Disallow: /api/
 Disallow: /studio/
 Disallow: /cdn-cgi/
+
+# Explicitly allow major AI crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Gemini-Web
+Allow: /
+
+User-agent: GoogleBot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+
+User-agent: SemrushBot
+Allow: /
 
 Sitemap: https://www.veliq.co/sitemap.xml
