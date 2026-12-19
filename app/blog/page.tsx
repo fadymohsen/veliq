@@ -35,16 +35,14 @@ const ACCENT_MAP: Record<string, string> = {
 function PostThumb({ category, image, title, featured = false, index = 0 }: { category: string; image: string; title: string; size?: number; featured?: boolean; index?: number }) {
   const accent = ACCENT_MAP[category] ?? "#6366f1";
   return (
-    <div
-      className="w-full rounded-[15px] overflow-hidden relative"
-      style={{ aspectRatio: featured ? "1.5" : "1.6" }}
-    >
+    <div className="w-full rounded-[15px] overflow-hidden relative">
       <Image
         src={image}
         alt={title}
-        fill
-        sizes={featured ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-        className="object-cover"
+        width={featured ? 900 : 800}
+        height={featured ? 600 : 500}
+        className="w-full h-auto block"
+        style={{ objectFit: "cover" }}
         priority={index === 0}
       />
       {/* Category badge */}

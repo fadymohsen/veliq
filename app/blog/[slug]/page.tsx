@@ -28,16 +28,14 @@ const CATEGORY_COVER: Record<string, { accent: string }> = {
 function BlogCoverImage({ category, image, title }: { category: string; image: string; title: string }) {
   const cover = CATEGORY_COVER[category] ?? CATEGORY_COVER["Web Development"];
   return (
-    <div
-      className="w-full rounded-2xl overflow-hidden relative"
-      style={{ aspectRatio: "1200/420" }}
-    >
+    <div className="w-full rounded-2xl overflow-hidden relative">
       <Image
         src={image}
         alt={title}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 700px"
-        className="object-cover"
+        width={1200}
+        height={420}
+        className="w-full h-auto block"
+        style={{ objectFit: "cover", objectPosition: "center" }}
         priority
         fetchPriority="high"
       />

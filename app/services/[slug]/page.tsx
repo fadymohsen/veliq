@@ -145,9 +145,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         {/* Cover image */}
         <div
           className="relative w-full overflow-hidden"
-          style={{ aspectRatio: "21/9", borderRadius: "24px", border: "1px solid rgb(28,28,28)" }}
+          style={{ borderRadius: "24px", border: "1px solid rgb(28,28,28)" }}
         >
-          <Image src={service.image} alt={service.title} fill sizes="(max-width: 1200px) 100vw, 1200px" className="object-cover" priority />
+          <Image
+            src={service.image}
+            alt={service.title}
+            width={2100}
+            height={900}
+            className="w-full h-auto block"
+            style={{ objectFit: "cover" }}
+            priority
+          />
           <div
             className="pointer-events-none absolute inset-0"
             style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)" }}
