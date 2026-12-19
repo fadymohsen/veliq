@@ -10,12 +10,12 @@ import { JsonLd, serviceSchema, faqSchema, breadcrumbSchema } from "@/components
 import OpenPopupButton from "@/components/ui/OpenPopupButton";
 
 const SERVICE_TO_CATEGORIES: Record<string, string[]> = {
-  "website-development": ["Web Development", "Mobile Development", "Brand Strategy"],
-  "seo": ["SEO", "Digital Marketing"],
-  "mobile-applications": ["Mobile Development"],
-  "social-media": ["Digital Marketing", "Brand Strategy"],
-  "marketing-strategy": ["Digital Marketing", "Brand Strategy", "Data & Analytics"],
-  "media-buying": ["Digital Marketing", "Data & Analytics"],
+  "website-development": ["Web Development", "Mobile Development", "Brand Strategy", "White Label"],
+  "seo": ["SEO", "Digital Marketing", "Local SEO"],
+  "mobile-applications": ["Mobile Development", "Mobile Apps"],
+  "social-media": ["Digital Marketing", "Brand Strategy", "Social Media"],
+  "marketing-strategy": ["Digital Marketing", "Brand Strategy", "Data & Analytics", "Marketing Strategy", "Branding"],
+  "media-buying": ["Digital Marketing", "Data & Analytics", "Media Buying", "Automation"],
 };
 
 const ICONS: Record<string, React.ReactNode> = {

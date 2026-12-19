@@ -5,6 +5,19 @@ import Reveal from "@/components/ui/Reveal";
 import { BLOG_POSTS } from "@/lib/blog";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
 
+const GROWTH_PLAYBOOK_SLUGS = [
+  "seo-geo-aeo-ai-search-visibility",
+  "ai-ready-website-checklist-2026",
+  "google-business-profile-ai-mode-local-seo",
+  "meta-ads-2026-advantage-plus-ai-creative",
+  "social-search-short-form-video-seo",
+  "whatsapp-business-automation-meta-business-agent",
+  "mobile-app-mvp-to-app-store-launch-2026",
+  "white-label-web-app-development-agencies",
+  "marketing-strategy-ai-search-era-2027",
+  "proof-of-human-brand-trust-ai-content",
+];
+
 export const metadata = {
   title: "Web Development & SEO Blog",
   description: "Insights on web development, SEO, mobile apps, data analytics, brand strategy, and digital marketing from the VELIQ team.",
@@ -24,12 +37,20 @@ export const metadata = {
 };
 
 const ACCENT_MAP: Record<string, string> = {
-  "Web Development":   "#6366f1",
-  "SEO":               "#a855f7",
-  "Mobile Development":"#f97316",
-  "Data & Analytics":  "#06b6d4",
-  "Brand Strategy":    "#f59e0b",
-  "Digital Marketing": "#22c55e",
+  "Web Development":    "#6366f1",
+  "SEO":                "#a855f7",
+  "Local SEO":          "#a855f7",
+  "Mobile Development": "#f97316",
+  "Mobile Apps":        "#f97316",
+  "Data & Analytics":   "#06b6d4",
+  "Brand Strategy":     "#f59e0b",
+  "Branding":           "#f59e0b",
+  "Digital Marketing":  "#22c55e",
+  "Marketing Strategy": "#8b5cf6",
+  "Media Buying":       "#ec4899",
+  "Social Media":       "#3b82f6",
+  "Automation":         "#10b981",
+  "White Label":        "#6366f1",
 };
 
 function PostThumb({ category, image, title, featured = false, index = 0 }: { category: string; image: string; title: string; size?: number; featured?: boolean; index?: number }) {
@@ -65,6 +86,7 @@ function PostThumb({ category, image, title, featured = false, index = 0 }: { ca
 }
 
 export default function BlogPage() {
+  const playbookPosts = BLOG_POSTS.filter((p) => GROWTH_PLAYBOOK_SLUGS.includes(p.slug));
   const [featured, ...rest] = BLOG_POSTS;
 
   return (
@@ -125,6 +147,54 @@ export default function BlogPage() {
                   </span>
                 </div>
               </Link>
+            </Reveal>
+          )}
+
+          <div className="w-full h-px" style={{ backgroundColor: "rgb(20,20,20)" }} />
+
+          {/* Growth Playbook Series */}
+          {playbookPosts.length > 0 && (
+            <Reveal>
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-3">
+                  <span
+                    className="rounded-full text-white px-3 py-1"
+                    style={{ backgroundColor: "rgba(99,102,241,0.15)", border: "1px solid rgba(99,102,241,0.3)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgb(99,102,241)" }}
+                  >
+                    Series
+                  </span>
+                  <span className="text-white" style={{ fontSize: "17px", fontWeight: 600, letterSpacing: "-0.02em" }}>
+                    The VELIQ Growth Playbook (2026–27)
+                  </span>
+                </div>
+                <p className="text-[rgb(160,160,160)]" style={{ fontSize: "14px", lineHeight: 1.6, maxWidth: "60ch" }}>
+                  10 articles on growing a business when AI sits between you and your customers — covering SEO, website development, mobile apps, social media, media buying, and marketing strategy.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
+                  {playbookPosts.map((post, i) => (
+                    <Reveal key={post.slug} delay={Math.min(i * 0.05, 0.25)}>
+                      <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-3 h-full">
+                        <PostThumb category={post.category} image={post.image} title={post.title} index={i + 1} />
+                        <div className="flex flex-col gap-1 flex-1">
+                          <span className="para-12 text-[rgb(124,124,124)]">{post.readTime}</span>
+                          <h3
+                            className="text-white group-hover:text-[rgb(201,201,201)] transition-colors"
+                            style={{ fontSize: "15px", fontWeight: 600, letterSpacing: "-0.025em", lineHeight: "1.3em" }}
+                          >
+                            {post.title}
+                          </h3>
+                        </div>
+                        <span className="inline-flex items-center gap-1 transition-colors" style={{ fontSize: "12px", fontWeight: 600, color: "rgb(99,102,241)" }}>
+                          Read article
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
             </Reveal>
           )}
 

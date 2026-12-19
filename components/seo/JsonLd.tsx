@@ -14,7 +14,7 @@ export const organizationSchema = {
   name: "VELIQ",
   url: "https://www.veliq.co",
   logo: "https://www.veliq.co/branding/colored-logo.png",
-  description: "VELIQ is a website development company that builds SEO-optimized websites for businesses in Egypt, Saudi Arabia, UAE, and the US. Custom web development, technical SEO, and ongoing website support.",
+  description: "VELIQ is a digital growth agency based in Cairo, Egypt. We build websites and mobile apps, run SEO (including GEO/AEO and Google Business Profile), social media, media buying, marketing strategy, WhatsApp automation and white-label development — in Arabic and English. We serve businesses in Egypt, Saudi Arabia, the UAE, the UK, Europe and the US.",
   email: "admin@veliq.co",
   telephone: "+201551164671",
   address: {
@@ -68,7 +68,7 @@ export const localBusinessSchema = {
   url: "https://www.veliq.co",
   logo: "https://www.veliq.co/branding/colored-logo.png",
   image: "https://www.veliq.co/branding/colored-logo.png",
-  description: "Website development company in Cairo, Egypt offering custom web development with SEO, website support, and technical SEO services.",
+  description: "VELIQ is a digital growth agency in Cairo, Egypt offering website development, mobile apps, SEO (including GEO/AEO), social media, media buying, marketing strategy, WhatsApp automation and white-label development in Arabic and English.",
   email: "admin@veliq.co",
   telephone: "+201551164671",
   address: {
@@ -161,22 +161,24 @@ export function articleSchema(post: {
   slug: string;
   excerpt: string;
   date: string;
+  dateISO?: string;
   category: string;
   author?: string;
 }) {
+  const isoDate = post.dateISO ?? post.date;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
     url: `https://www.veliq.co/blog/${post.slug}`,
-    datePublished: post.date,
-    dateModified: post.date,
+    datePublished: isoDate,
+    dateModified: isoDate,
     image: `https://www.veliq.co/blog/${post.slug}/opengraph-image`,
     author: {
-      "@type": "Person",
-      name: post.author ?? "VELIQ Team",
-      url: "https://www.veliq.co/about",
+      "@type": "Organization",
+      name: "VELIQ",
+      url: "https://www.veliq.co",
     },
     publisher: {
       "@type": "Organization",

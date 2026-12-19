@@ -10,10 +10,18 @@ import OpenPopupButton from "@/components/ui/OpenPopupButton";
 const CATEGORY_TO_SERVICE: Record<string, string> = {
   "Web Development": "website-development",
   "Mobile Development": "mobile-applications",
+  "Mobile Apps": "mobile-applications",
   "Brand Strategy": "marketing-strategy",
   "Digital Marketing": "marketing-strategy",
+  "Marketing Strategy": "marketing-strategy",
+  "Branding": "marketing-strategy",
   "SEO": "seo",
+  "Local SEO": "seo",
   "Data & Analytics": "marketing-strategy",
+  "Media Buying": "media-buying",
+  "Social Media": "social-media",
+  "Automation": "media-buying",
+  "White Label": "website-development",
 };
 
 const CATEGORY_COVER: Record<string, { accent: string }> = {
@@ -134,7 +142,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       return { id: slugify(text), text };
     });
 
-  const faqStartIndex = post.content.findIndex((b) => b === "## Frequently Asked Questions");
+  const faqStartIndex = post.content.findIndex((b) => b.toLowerCase() === "## frequently asked questions");
 
   return (
     <main className="bg-black min-h-screen pt-16">
