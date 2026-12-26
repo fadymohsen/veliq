@@ -12,7 +12,7 @@ const INDIGO = "rgb(99,102,241)";
 /* ── Data ─────────────────────────────────────────────────────────── */
 const STATS = [
   { value: "3",    label: "Countries" },
-  { value: "15+",  label: "Happy Clients" },
+  { value: "20+",  label: "Happy Clients" },
 ];
 
 /* Equation tokens — "Elite" is ONE token rendered with two inner spans.
