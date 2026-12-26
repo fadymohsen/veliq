@@ -6,28 +6,6 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const EASE_ALT = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
-const FAQS = [
-  {
-    q: "What specific services do you provide?",
-    a: "We specialize in three core pillars: Website Development, Website Support, and Technical SEO. We focus purely on digital experiences, so we do not handle print marketing or mobile app coding (Swift/Kotlin).",
-  },
-  {
-    q: "How long does a typical project take?",
-    a: "Speed is a priority, but quality takes time. A standard 5-page marketing site typically takes 3\u20137 days from kickoff to launch. Comprehensive branding and complex platform migrations usually range from 2\u20134 weeks.",
-  },
-  {
-    q: "Can I update the website myself after launch?",
-    a: "Absolutely. We build websites with user-friendly content management in mind. Once we launch, we provide training and documentation showing you exactly how to edit text, swap images, and publish blog posts without writing code.",
-  },
-  {
-    q: "How do payments and deposits work?",
-    a: "We structure our payments to be fair for both parties. We require a 50% deposit to secure your slot in our production calendar. The remaining 50% is due upon project completion, just before we hand over the final credentials.",
-  },
-  {
-    q: "Do you offer ongoing support or maintenance?",
-    a: "Yes. We offer monthly support and maintenance plans covering bug fixes, content edits, new page builds, SEO monitoring, and performance optimization to ensure your digital presence scales with your company.",
-  },
-];
 
 function PlusIcon({ open }: { open: boolean }) {
   return (
@@ -81,7 +59,7 @@ function FaqItem({ q, a, open, onToggle, id }: { q: string; a: string; open: boo
   );
 }
 
-export default function FaqSection() {
+export default function FaqSection({ faqs }: { faqs: { q: string; a: string }[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
   const [openIndex, setOpenIndex] = useState(0);
@@ -99,7 +77,7 @@ export default function FaqSection() {
         </motion.h2>
 
         <div className="flex flex-col gap-2">
-          {FAQS.map((faq, i) => (
+          {faqs.map((faq, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 16 }}

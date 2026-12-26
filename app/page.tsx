@@ -1,19 +1,17 @@
-import { Suspense } from "react";
-import dynamic from "next/dynamic";
-import HeroSection from "@/components/sections/HeroSection";
-import IntroSection from "@/components/sections/IntroSection";
-import ReviewsSection from "@/components/sections/ReviewsSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import Footer from "@/components/sections/Footer";
+import ProjectOrbit from "@/components/sections/ProjectOrbit";
 import Link from "next/link";
+import HeroSection from "@/components/sections/HeroSection";
+import Journey from "@/components/sections/Journey";
+import s from "@/components/sections/Journey.module.css";
+import ReviewsSection from "@/components/sections/ReviewsSection";
+import Footer from "@/components/sections/Footer";
+import FaqSection from "@/components/sections/FaqSection";
+import LeadMagnetSection from "@/components/sections/LeadMagnetSection";
+import CtaSection from "@/components/sections/CtaSection";
 import { SERVICES } from "@/lib/services";
+import { PROJECTS } from "@/lib/projects";
+import { BLOG_POSTS } from "@/lib/blog";
 import { JsonLd, faqSchema } from "@/components/seo/JsonLd";
-import SplashScreen from "@/components/ui/SplashScreen";
-
-const LeadMagnetSection = dynamic(() => import("@/components/sections/LeadMagnetSection"));
-const BlogSection = dynamic(() => import("@/components/sections/BlogSection"));
-const FaqSection = dynamic(() => import("@/components/sections/FaqSection"));
-const CtaSection = dynamic(() => import("@/components/sections/CtaSection"));
 
 const HOME_FAQS = [
   { q: "What specific services do you provide?", a: "We offer six focused services: Website Development, Mobile App Development, SEO, Social Media, Marketing Strategy, and Media Buying, all under one dedicated team." },
@@ -26,88 +24,44 @@ const HOME_FAQS = [
 export default function Home() {
   return (
     <main className="bg-black">
-      <SplashScreen />
       <JsonLd data={faqSchema(HOME_FAQS)} />
-
-      {/* 1. Hero — clear value prop + primary CTA */}
       <HeroSection />
-
-      <div className="flex flex-col gap-[10px] p-2">
-
-        {/* 2. Client Logos + instant credibility */}
-        <IntroSection />
-
-        {/* 2.5. Google Reviews — real client social proof */}
-        <ReviewsSection />
-
-        {/* 3. Services — server-rendered grid (crawlable, no scroll-jacking) */}
-        <section className="w-full bg-black section-padding">
-          <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-12">
-            <div className="flex flex-col gap-4">
-              <h2 className="heading-1 text-white">Services</h2>
-              <p className="para-32 text-[var(--text-secondary)] max-w-2xl">
-                Six focused disciplines. One dedicated team.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {SERVICES.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="card p-7 flex flex-col gap-4 transition-colors hover:border-[var(--accent-indigo)]"
-                >
-                  <h3 className="text-white text-lg font-bold tracking-[-0.03em]">{service.title}</h3>
-                  <p className="text-[15px] md:text-sm text-[var(--text-body)] leading-[1.65]">{service.desc}</p>
-                  <span className="text-[var(--accent-indigo)] text-[13px] font-semibold mt-auto">Learn more →</span>
-                </Link>
-              ))}
-            </div>
+      <Journey />
+      <div className={s.world}>
+        <ProjectOrbit projects={PROJECTS.slice(0, 6).map(
+          ({ slug, title, preview, description }) => ({ slug, title, preview, description })
+        )} />
+        <div className={s.chapter}>
+          <small>05 / Client stories</small>
+          <ReviewsSection />
+        </div>
+        <section className={s.chapter}>
+          <small>06 / Services</small>
+          <h2>What we do</h2>
+          <div className={s.rows}>
+            {SERVICES.map(service => (
+              <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}<span>↗</span></Link>
+            ))}
           </div>
-        </section>
-
-        {/* 4. Projects — browsable grid */}
-        <ProjectsSection />
-
-        {/* 5. SEO dev features + Lead magnet */}
-        <Suspense fallback={<div className="w-full section-padding" />}>
           <LeadMagnetSection />
-        </Suspense>
-
-        {/* 7.5. Blog — latest articles */}
-        <Suspense fallback={
-          <section className="w-full bg-black section-padding">
-            <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-16">
-              <div className="h-10 w-24 rounded-lg bg-[rgb(18,18,18)] animate-pulse" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="flex flex-col gap-4">
-                    <div className="w-full rounded-[15px] bg-[rgb(18,18,18)] animate-pulse" style={{ aspectRatio: "1.6" }} />
-                    <div className="flex flex-col gap-2">
-                      <div className="h-3 w-24 rounded bg-[rgb(24,24,24)] animate-pulse" />
-                      <div className="h-5 w-full rounded bg-[rgb(24,24,24)] animate-pulse" />
-                      <div className="h-5 w-3/4 rounded bg-[rgb(24,24,24)] animate-pulse" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        }>
-          <BlogSection />
-        </Suspense>
-
-        {/* 8. FAQ */}
-        <Suspense fallback={<div className="w-full section-padding" />}>
-          <FaqSection />
-        </Suspense>
-
-        {/* 9. Final CTA */}
-        <Suspense fallback={<div className="w-full section-padding" />}>
-          <CtaSection />
-        </Suspense>
-
-        <Footer />
+        </section>
+        <section className={s.chapter}>
+          <small>07 / From the studio</small>
+          <h2>Field notes</h2>
+          <div className={s.rows}>
+            {BLOG_POSTS.slice(0,3).map(post => (
+              <Link key={post.slug} href={`/blog/${post.slug}`}>{post.title}<span>↗</span></Link>
+            ))}
+          </div>
+          <Link className="mt-8" href="/blog">All articles ↗</Link>
+        </section>
+        <div className={s.chapter}>
+          <small>08 / Before we start</small>
+          <FaqSection faqs={HOME_FAQS} />
+        </div>
       </div>
+      <div className={s.finish}><CtaSection /></div>
+      <Footer />
     </main>
   );
 }
