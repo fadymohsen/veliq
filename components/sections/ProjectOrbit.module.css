@@ -1,7 +1,7 @@
 .orbit {
   position:sticky;top:0;min-height:100svh;isolation:isolate;overflow:hidden;color:white;
   padding:clamp(90px,12svh,150px) 0 2svh;
-  background:linear-gradient(black,transparent 42%,#04031486 58%,#030309),url(/veliq-dunes.webp) center 65%/cover;
+  background:linear-gradient(black,#08052761 30%,#040314ad 62%,#030309),url(/veliq-studio.webp) center 65%/cover;
 }
 .orbit header {display:flex;justify-content:space-between;align-items:center;margin:0 7vw 2vh}
 .orbit small {font:11px monospace;text-transform:uppercase;letter-spacing:.15em;color:#dad0ff}

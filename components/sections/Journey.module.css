@@ -1,7 +1,7 @@
 .track {height:400svh;position:relative}
 .stage {position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;isolation:isolate}
 .sky,.thread {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.sky {background:linear-gradient(90deg,#020208df,transparent 85%),linear-gradient(black,transparent 22%,transparent 65%,black),url(/veliq-dunes.webp) 75% center/cover;transform-origin:70% center}
+.sky {background:linear-gradient(90deg,#020208f2,#03031096 43%,transparent 90%),linear-gradient(black,transparent 22%,transparent 65%,black),url(/veliq-strategy.webp) 75% center/cover;transform-origin:70% center}
 .thread {filter:drop-shadow(0 0 5px #926bff)}
 .text {width:47%;animation:rise .4s ease-out}
 .text small,.chapter>small {font:500 11px monospace;letter-spacing:.16em;color:#c4b4ff;text-transform:uppercase}
@@ -18,12 +18,12 @@
 .device {position:absolute;background:#060711;box-shadow:0 0 0 2px #cbc6ed,0 0 0 5px #36364a,0 30px 85px #000b,0 0 60px #826af655;overflow:hidden;border:5px solid #101018}
 .handle {position:absolute;left:72%;top:72%;width:33%;height:7%;border-radius:99px;background:linear-gradient(#aaaaca,#212133 35%,#070712 75%,#babbdd);transform-origin:left;transform:rotate(45deg)}
 .device>div {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.browser {background:url(/veliq-dunes.webp) center/cover;padding:6cqw;align-items:flex-start;white-space:nowrap}
+.browser {background:radial-gradient(ellipse at 80% 66%,#643fc7,#14112e 50%,#080914);padding:6cqw;align-items:flex-start;white-space:nowrap}
 .browser div {position:absolute;top:0;left:0;right:0;background:#15151e;padding:1.2cqw 3cqw;font:2cqw monospace;color:#b8b3c9}
 .browser b,.phone,.lens b {font:2cqw monospace;letter-spacing:.18em}
-.browser strong {font:italic 8cqw Georgia;margin:2cqw 0 4cqw}
+.browser strong {font:600 5.5cqw/1.06 var(--font-inter);letter-spacing:-.065em;margin:2cqw 0 4cqw}
 .device span {background:#eeedff;color:#10101c;padding:1.6cqw 3cqw;border-radius:99px;font:500 2.3cqw var(--font-inter)}
-.phone {background:linear-gradient(#041619aa,transparent,#020b19),url(/veliq-dunes.webp) 85% center/cover;align-items:center;white-space:nowrap}
+.phone {background:radial-gradient(circle at top right,#21505d,#08111d 68%);align-items:center;white-space:nowrap}
 .phone i {position:absolute;top:2%;width:30%;height:4%;background:black;border-radius:20px}
 .phone strong {font:500 5cqw var(--font-inter);letter-spacing:-.05em;margin-top:2cqw}
 .phone svg {width:77%;height:48%}
@@ -32,13 +32,13 @@
 .lens span {width:78%;font-size:3cqw}
 .lens b {margin:4cqw 0 2cqw;color:#c5baff}
 .lens strong {width:72%;font-size:3.8cqw;line-height:1.2}
-.world {background:linear-gradient(#000,#070713aa,#040413dd,#000),url(/veliq-dunes.webp) center/cover fixed}
+.world {background:linear-gradient(#000,#070713bc,#040413d9,#000),url(/veliq-studio.webp) center/cover fixed}
 .chapter {padding:12vh 7vw;max-width:1600px;margin:auto}
 .chapter>section {background:transparent;padding:40px 0}
 .chapter>h2 {margin-bottom:50px}
 .rows a {display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;border-top:1px solid #ffffff38;font-size:clamp(20px,2.4vw,42px);letter-spacing:-.04em}
 .rows a:hover,.chapter a:hover {color:#bcaaff}
-.finish {background:linear-gradient(black,transparent 45%,black),url(/veliq-dunes.webp) 80% center/cover;min-height:85svh;display:grid;align-items:center}
+.finish {background:linear-gradient(black,#07071b97 45%,black),url(/veliq-strategy.webp) 80% center/cover;min-height:85svh;display:grid;align-items:center}
 .finish section {background:transparent}
 @keyframes rise {from{opacity:0;transform:translateY(18px)}}
 @media(prefers-reduced-motion:no-preference){
@@ -57,7 +57,7 @@
  .nav {bottom:1%;left:6%;right:19%;font-size:10px;gap:2vw}
  .nav button {width:auto;flex:1;white-space:nowrap}
  .nav a {display:none}
- .world {background-attachment:scroll}
+ .world {background:#03030a}.chapter {background:linear-gradient(#03030a,#050619b8,#03030a),url(/veliq-studio.webp) 68% center/cover}
  .chapter {padding:9vh 6vw}
  .chapter>h2 {font-size:11vw}
 }
@@ -85,3 +85,7 @@
  .art {width:min(78vw,36svh)}
  .nav {bottom:78px}
 }
+
+.browser svg {position:absolute;right:3%;width:38%;top:25%;background:#100d2bc9;border:1px solid #e3d8ff4a;border-radius:2cqw;transform:rotate(-5deg)}
+.finish + footer {background:linear-gradient(black,#03030cec,black),url(/veliq-strategy.webp) center/cover}
+@media(max-width:760px){.sky {background-position:62% center}}
