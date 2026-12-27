@@ -14,7 +14,7 @@ export const organizationSchema = {
   name: "VELIQ",
   url: "https://www.veliq.co",
   logo: "https://www.veliq.co/branding/colored-logo.png",
-  description: "VELIQ is a digital growth agency based in Cairo, Egypt. We build websites and mobile apps, run SEO (including GEO/AEO and Google Business Profile), social media, media buying, marketing strategy, WhatsApp automation and white-label development — in Arabic and English. We serve businesses in Egypt, Saudi Arabia, the UAE, the UK, Europe and the US.",
+  description: "VELIQ is a digital growth agency based in Cairo, Egypt. We build websites and mobile apps, run SEO and Google Business Profile, social media, media buying, marketing strategy, WhatsApp automation and white-label development — in Arabic and English. We serve businesses in Egypt, Saudi Arabia, the UAE, the UK, Europe and the US.",
   email: "admin@veliq.co",
   telephone: "+201551164671",
   address: {
@@ -51,7 +51,7 @@ export const organizationSchema = {
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Development", description: "Custom website development with SEO built in from day one" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile Applications", description: "iOS and Android app development in agile, client-reviewed sprints" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO", description: "Technical SEO, GEO/AEO, and content for commercial-intent keywords and AI citation" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO", description: "Technical SEO and content strategy for commercial-intent keywords" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social Media", description: "Platform-native content, calendar, and community management" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Marketing Strategy", description: "Positioning, priorities, and a channel plan every other service works from" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Media Buying", description: "Accountable paid media across Meta, Google, and TikTok" } },
@@ -68,7 +68,7 @@ export const localBusinessSchema = {
   url: "https://www.veliq.co",
   logo: "https://www.veliq.co/branding/colored-logo.png",
   image: "https://www.veliq.co/branding/colored-logo.png",
-  description: "VELIQ is a digital growth agency in Cairo, Egypt offering website development, mobile apps, SEO (including GEO/AEO), social media, media buying, marketing strategy, WhatsApp automation and white-label development in Arabic and English.",
+  description: "VELIQ is a digital growth agency in Cairo, Egypt offering website development, mobile apps, SEO, social media, media buying, marketing strategy, WhatsApp automation and white-label development in Arabic and English.",
   email: "admin@veliq.co",
   telephone: "+201551164671",
   address: {

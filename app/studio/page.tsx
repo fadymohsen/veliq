@@ -3,11 +3,11 @@ import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
 
 export const metadata = {
   title: "VELIQ Studio | Design & Automation Lab",
-  description: "VELIQ Studio is a design and automation lab that removes friction from digital operations. We integrate AI and kinetic workflows to transform companies into self-driving entities.",
+  description: "VELIQ Studio is a design and automation lab that removes friction from digital operations. We build kinetic workflows that transform companies into self-driving entities.",
   alternates: { canonical: "https://www.veliq.co/studio" },
   openGraph: {
     title: "VELIQ Studio — Design & Automation Lab",
-    description: "A design and automation lab dedicated to removing friction. Advanced AI and kinetic workflows that transform companies into self-driving entities.",
+    description: "A design and automation lab dedicated to removing friction. Advanced kinetic workflows that transform companies into self-driving entities.",
     url: "https://www.veliq.co/studio",
     images: [{ url: "https://www.veliq.co/og-image.png", width: 1200, height: 630 }],
   },
@@ -30,7 +30,7 @@ export default function StudioPage() {
         <h1 className="heading-1 text-white">Studio</h1>
         <p className="para-32 text-[rgb(201,201,201)] mt-8 max-w-2xl">
           We are a design and automation lab dedicated to removing friction. By
-          integrating advanced AI and kinetic workflows, we transform static
+          building advanced kinetic workflows, we transform static
           companies into self-driving entities.
         </p>
       </section>

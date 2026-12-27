@@ -232,7 +232,7 @@ export default function PricingPage() {
                   <span style={{ fontSize: 13, color: "rgba(255,255,255,0.35)" }}>≈ $700 USD</span>
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
-                  {["Keyword Research & Strategy", "On-Page SEO", "Technical SEO", "Off-Page & Backlinks", "AI & Answer Optimization", "Monthly Reports"].map(f => (
+                  {["Keyword Research & Strategy", "On-Page SEO", "Technical SEO", "Off-Page & Backlinks", "Local SEO & GBP", "Monthly Reports"].map(f => (
                     <span key={f} style={{ fontSize: 12.5, color: "rgba(255,255,255,0.5)" }}>✓ {f}</span>
                   ))}
                 </div>

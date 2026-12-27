@@ -128,7 +128,7 @@ const PLANS: Record<string, PlanInfo> = {
     price: "35,000",
     suffix: "EGP",
     category: "SEO Service (3-Month Engagement)",
-    features: ["Keyword Research & Strategy", "On-Page SEO", "Technical SEO", "Off-Page & Backlinks", "AI & Answer Optimization", "Monthly Reports & Analytics"],
+    features: ["Keyword Research & Strategy", "On-Page SEO", "Technical SEO", "Off-Page & Backlinks", "Local SEO & GBP", "Monthly Reports & Analytics"],
   },
 };
 

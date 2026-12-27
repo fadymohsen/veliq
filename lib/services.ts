@@ -127,17 +127,16 @@ export const SERVICES: Service[] = [
     desc: "We work the queries that move revenue: fewer keywords, all commercial-intent, all tied to a documented revenue path.",
     fullDesc: "Most SEO is busywork sold as strategy: keyword lists no one searches, content no one reads, links no one clicks. We work the opposite way. Fewer keywords, all of them commercial-intent, all of them tied to a documented revenue path. Then we explain every move.",
     serviceType: "Search Engine Optimization",
-    metaTitle: "SEO, GEO & AEO Services | Rank and Get Cited by AI | VELIQ",
-    metaDescription: "VELIQ runs SEO on commercial intent, not vanity keywords, and builds for GEO and AEO so your business gets cited by ChatGPT, Perplexity, and Google AI Overviews too.",
-    metaKeywords: ["SEO agency Egypt", "SEO services Saudi Arabia", "commercial intent SEO", "technical SEO audit agency", "local SEO Cairo Riyadh", "SEO consultant MENA", "generative engine optimization agency", "answer engine optimization services", "GEO AEO agency Egypt", "AI search visibility"],
+    metaTitle: "SEO Services | Commercial Intent, Local SEO & Technical Audits | VELIQ",
+    metaDescription: "VELIQ runs SEO on commercial intent, not vanity keywords. Technical audits, local SEO, and content built to rank — with transparent reporting on every move.",
+    metaKeywords: ["SEO agency Egypt", "SEO services Saudi Arabia", "commercial intent SEO", "technical SEO audit agency", "local SEO Cairo Riyadh", "SEO consultant MENA", "Google Business Profile optimization"],
     problemHeading: "The Problem We Saw",
-    problemBody: "The SEO industry has trained clients to expect monthly reports full of vanity numbers: rankings on keywords no one buys from, traffic from countries that don't convert, and 'backlinks acquired' from sites no one visits. We work the opposite way. A naming note: this page uses 'local SEO' to mean geographic SEO, ranking in a specific city or region such as Cairo or Riyadh. That's a different thing from GEO, Generative Engine Optimization, covered below. Same three letters, unrelated meaning, and we keep them separate throughout.",
+    problemBody: "The SEO industry has trained clients to expect monthly reports full of vanity numbers: rankings on keywords no one buys from, traffic from countries that don't convert, and 'backlinks acquired' from sites no one visits. We work the opposite way.",
     differentiators: [
       "Keyword research tied to commercial intent, not search volume. Volume is vanity. Conversion is the metric.",
       "Technical SEO audit before any content. A site with broken indexing cannot be saved by content alone.",
       "Educated reporting on every move. Every ranking shift gets a WHY: was it our work, an algorithm update, or competitor movement?",
       "Competitor tracking that names names. We tell you exactly which competitor took which keyword from you, and how we plan to take it back.",
-      "Built for GEO and AEO, not just the ten blue links. We optimize for Generative Engine Optimization, getting your business cited inside AI-generated answers on ChatGPT, Perplexity, and Google AI Overviews, and Answer Engine Optimization, structuring content and schema so an answer engine or voice assistant can pull it directly as the answer. Traditional rankings still matter. They're just no longer the only place a buyer's search ends.",
     ],
     tiers: [
       {
@@ -148,12 +147,12 @@ export const SERVICES: Service[] = [
       {
         name: "Precision",
         tagline: "Strategy and execution together.",
-        features: ["Up to 25 keywords", "Full technical SEO audit", "Bi-weekly content recommendations", "Basic backlink building and local SEO", "GEO and AEO content structuring", "Monthly reporting plus insights"],
+        features: ["Up to 25 keywords", "Full technical SEO audit", "Bi-weekly content recommendations", "Basic backlink building and local SEO", "Schema markup and structured data", "Monthly reporting plus insights"],
       },
       {
         name: "Mastery",
         tagline: "Full ownership and maximum output.",
-        features: ["50+ keywords", "Full and ongoing technical SEO", "Weekly content recommendations", "Advanced backlinks, local SEO, and competitor tracking", "Full GEO and AEO program with AI-citation monitoring", "Weekly reporting plus strategy call"],
+        features: ["50+ keywords", "Full and ongoing technical SEO", "Weekly content recommendations", "Advanced backlinks, local SEO, and competitor tracking", "Google Business Profile management and optimization", "Weekly reporting plus strategy call"],
       },
     ],
     signatureTitle: "The 48-Hour Visibility Audit",
@@ -164,7 +163,6 @@ export const SERVICES: Service[] = [
       "Your technical SEO health score: indexing issues, broken canonicals, slow pages, mobile-usability errors.",
       "Your content gap map: pages that should exist and don't, ranked by search volume times commercial intent.",
       "Your domain authority versus the three closest competitors, with the realistic 6-month plan to close the gap.",
-      "Your AI-search visibility: whether ChatGPT, Perplexity, and Google AI Overviews currently cite you, a named competitor, or no one, for your top commercial queries.",
     ],
     results: [
       "Ranking velocity on commercial-intent keywords, movement up, not just total positions.",
@@ -176,7 +174,6 @@ export const SERVICES: Service[] = [
       { q: "Why a retainer instead of a project?", a: "Because SEO is a system, not a project. The first 90 days are technical and content. Months 4 to 12 are authority and competitive defense. Stop the work and your competitors take back what you earned." },
       { q: "Why so few keywords on the Core tier?", a: "Because 10 commercial-intent keywords driving revenue beat 100 vanity keywords that don't. We would rather rank you number one on what matters than fifteenth on a list that looks impressive." },
       { q: "Why does local SEO matter so much?", a: "Because Google's local pack returns three results, not ten. If you are a service business and you are not in those three results, you do not exist to the customer who is buying right now." },
-      { q: "Why does GEO and AEO matter now?", a: "Because a growing share of searches never produce a click. The answer comes straight from ChatGPT, Perplexity, or Google's AI Overview. If you're not the source that answer cites, you don't exist in that result at all, no matter how well you'd have ranked on the old ten blue links." },
     ],
     faq: [
       { q: "How long until we see ranking movement?", a: "Technical fixes can show indexing improvements within 2 to 4 weeks. Meaningful ranking movement on commercial-intent keywords typically takes 3 to 4 months, and competitive local terms can take 6 months or more." },
@@ -189,8 +186,6 @@ export const SERVICES: Service[] = [
       { q: "What if a competitor outranks us on a term we're targeting?", a: "That's exactly what competitor tracking is for. We name the competitor, diagnose why they're winning that keyword, and build the specific plan to take it back rather than treating it as bad luck." },
       { q: "Do you handle local SEO for multiple locations?", a: "Yes, including Google Business Profile optimization and location-specific landing pages for businesses operating across Egypt, Saudi Arabia, or elsewhere in the region." },
       { q: "What reporting do we actually receive?", a: "A report tied to your tier's cadence, monthly on Core, monthly with insights on Precision, and weekly plus a strategy call on Mastery, and every number includes the WHY behind it, not just the number itself." },
-      { q: "What's the difference between GEO, AEO, and traditional SEO?", a: "Traditional SEO earns a ranking position on a results page a human scrolls through. GEO, Generative Engine Optimization, gets your content cited inside an AI-generated answer on tools like ChatGPT, Perplexity, or Google AI Overviews. AEO, Answer Engine Optimization, structures your content, FAQs, and schema so an answer engine or voice assistant can pull it directly as the answer itself. We build all three together, since they share the same foundation: clean structured data, clear commercial-intent content, and verifiable authority." },
-      { q: "How do you measure GEO and AEO performance if there's no click?", a: "We track citation presence: whether your business is named as a source when we run your target queries through ChatGPT, Perplexity, and Google AI Overviews, on a recurring schedule, the same way we track keyword rankings." },
     ],
     features: [
       "Technical SEO audits and implementation",
