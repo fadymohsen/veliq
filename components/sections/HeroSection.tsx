@@ -10,25 +10,25 @@ type Shot = { src: string; col: string; row: string; rotate: number };
 
 // 3 columns x 3 rows — every tile is one uniform cell, gap keeps tiles from ever touching.
 const DESKTOP_SHOTS: Shot[] = [
-  { src: "/uploads/brandlab-screen.webp", col: "1", row: "1", rotate: -3 },
-  { src: "/uploads/coach-shiko-screen.webp", col: "2", row: "1", rotate: 4 },
-  { src: "/uploads/captain-maged-1.webp", col: "3", row: "1", rotate: -4 },
-  { src: "/uploads/initio-screen.webp", col: "1", row: "2", rotate: 3 },
-  { src: "/uploads/yamin-estate-screen.webp", col: "2", row: "2", rotate: -2 },
-  { src: "/uploads/redbone-gym-screen.webp", col: "3", row: "2", rotate: 5 },
-  { src: "/uploads/saudi-hayat-screen.webp", col: "1", row: "3", rotate: -5 },
-  { src: "/uploads/enjazcare-screen.webp", col: "2", row: "3", rotate: 3 },
-  { src: "/uploads/fanous-clinic-screen.webp", col: "3", row: "3", rotate: -3 },
+  { src: "/uploads/coach-shiko-screen.webp", col: "1", row: "1", rotate: -3 },
+  { src: "/uploads/initio-screen.webp", col: "2", row: "1", rotate: 4 },
+  { src: "/uploads/nothing-ads-screen.webp", col: "3", row: "1", rotate: -4 },
+  { src: "/uploads/diwan-coffee-screen.webp", col: "1", row: "2", rotate: 3 },
+  { src: "/uploads/isc-motors-screen.webp", col: "2", row: "2", rotate: -2 },
+  { src: "/uploads/coach-shiko-1.webp", col: "3", row: "2", rotate: 5 },
+  { src: "/uploads/initio-1.webp", col: "1", row: "3", rotate: -5 },
+  { src: "/uploads/coach-shiko-2.webp", col: "2", row: "3", rotate: 3 },
+  { src: "/uploads/initio-2.webp", col: "3", row: "3", rotate: -3 },
 ];
 
 // 2 columns x 3 rows — 6 shots, lighter load on mobile.
 const MOBILE_SHOTS: Shot[] = [
-  { src: "/uploads/brandlab-screen.webp", col: "1", row: "1", rotate: -4 },
-  { src: "/uploads/coach-shiko-screen.webp", col: "2", row: "1", rotate: 4 },
-  { src: "/uploads/initio-screen.webp", col: "1", row: "2", rotate: 3 },
-  { src: "/uploads/yamin-estate-screen.webp", col: "2", row: "2", rotate: -3 },
-  { src: "/uploads/captain-maged-1.webp", col: "1", row: "3", rotate: 2 },
-  { src: "/uploads/redbone-gym-screen.webp", col: "2", row: "3", rotate: -4 },
+  { src: "/uploads/coach-shiko-screen.webp", col: "1", row: "1", rotate: -4 },
+  { src: "/uploads/initio-screen.webp", col: "2", row: "1", rotate: 4 },
+  { src: "/uploads/nothing-ads-screen.webp", col: "1", row: "2", rotate: 3 },
+  { src: "/uploads/diwan-coffee-screen.webp", col: "2", row: "2", rotate: -3 },
+  { src: "/uploads/isc-motors-screen.webp", col: "1", row: "3", rotate: 2 },
+  { src: "/uploads/coach-shiko-1.webp", col: "2", row: "3", rotate: -4 },
 ];
 
 function BackgroundShots({

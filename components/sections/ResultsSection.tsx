@@ -3,10 +3,10 @@ import { PROJECTS } from "@/lib/projects";
 
 /* Pick projects with the most impressive results to showcase */
 const FEATURED_RESULTS = [
-  { slug: "alfa-transport", quote: "The platform now generates 3x more qualified enterprise inquiries per month.", person: "Alfa Transport Team", role: "Saudi Arabia" },
-  { slug: "fanous-clinic", quote: "Appointment bookings increased 75%, with a 40% reduction in phone inquiries.", person: "Fanous Clinic", role: "Egypt" },
-  { slug: "coach-shiko", quote: "Organic inquiries grew from zero to 40+ per month within five months of launch.", person: "Coach Mohamed Roshdy", role: "Egypt" },
-  { slug: "redbone-gym", quote: "New member sign-ups increased 90% in the first quarter post-launch.", person: "RedBone Gym", role: "Egypt" },
+  { slug: "captain-shiko", quote: "We went from zero infrastructure to 300+ leads and EGP 500K+ in revenue through the site.", person: "Captain Shiko", role: "Egypt" },
+  { slug: "initio", quote: "The new site played a key role in closing our funding round and landing two enterprise contracts.", person: "Initio Team", role: "Saudi Arabia" },
+  { slug: "nothing-ads", quote: "VELIQ built a site that actually converts — direct, results-led, and built to sell.", person: "Nothing Ads", role: "Egypt" },
+  { slug: "diwan-coffee", quote: "We finally have a site that matches what\u2019s in the cup — and it opened a direct ordering channel.", person: "Diwan Coffee", role: "Egypt" },
 ];
 
 export default function ResultsSection() {

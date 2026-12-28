@@ -13,7 +13,7 @@ const securityHeaders = [
       // Project case-study pages embed live client sites in device mockups —
       // without frame-src, CSP falls back to default-src 'self' and silently
       // blocks every one of those iframes (looks like "broken" mockup photos).
-      "frame-src 'self' https://www.alfatransport.sa https://www.yamin.estate https://www.saudihayat.com https://www.fanousclinic.com https://www.initio.sa https://www.redbonegym.com https://captainmagedcm.com https://www.coachbatool.com https://www.coachmohamedroshdy.com https://windowadv.com https://enjazcare.sa https://www.brandlabagency.co; " +
+      "frame-src 'self' https://www.coachmohamedroshdy.com https://www.initio.sa https://nothing-ads.com https://diwancoffee.com https://iscmotors.com; " +
       "frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
   },
 ];
