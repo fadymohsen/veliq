@@ -190,7 +190,7 @@ export default function ServiceShowcase({services}: {services: Service[]}) {
 
   return (
     <section id="services" ref={root} aria-labelledby="service-title" className={s.track}
-      style={{"--tone":color} as CSSProperties}>
+      style={{"--tone":color,"--count":count} as CSSProperties}>
       <div ref={stage} className={s.stage}>
         <header><h2 id="service-title">06 / Services</h2><Link href="/services">All services ↗</Link></header>
         <div className={s.body}>
@@ -221,7 +221,7 @@ export default function ServiceShowcase({services}: {services: Service[]}) {
           ))}
         </nav>
       </div>
-      <div aria-hidden="true" style={{height:`${count*98}svh`}}/>
+      <div aria-hidden="true" className={s.spacer}/>
     </section>
   );
 }

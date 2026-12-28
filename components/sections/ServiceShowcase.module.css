@@ -26,24 +26,27 @@
 .stage button:is(:hover,[aria-current]) {color:white;border-color:var(--tone)}
 .stage button[aria-current] span {color:var(--tone)}
 @media(max-width:760px) and (orientation:portrait){
-  .stage {padding:84px 6vw max(78px,9svh)}
+  .stage {padding:80px 6vw max(70px,8svh)}
   .stage h2 {font-size:10px}
   .stage a {font-size:13px}
-  .body {flex-direction:column;justify-content:space-evenly}
-  .copy {width:100%}
-  .copy h3 {font-size:min(11.6vw,6.2svh);margin:10px 0}
-  .copy p {font-size:14px;line-height:1.42;max-width:36em}
-  .copy a {margin-top:6px}
-  .art {width:min(72vw,33svh)}
-  .stage nav {display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
-  .stage button {padding:12px 0;font-size:13px;gap:6px}
+  /* art on top, copy below */
+  .body {flex-direction:column;gap:0;align-items:center}
+  .art {order:0;width:min(52vw,26svh);margin:12px auto 4px}
+  .copy {order:1;width:100%}
+  .copy small {display:none}
+  .copy h3 {font-size:min(10.5vw,5.8svh);margin:4px 0 10px}
+  .copy p {font-size:15px;line-height:1.5;max-width:100%;color:#ccc}
+  .copy a {margin-top:10px;font-size:14px}
+  /* 2-column nav — readable, not cramped */
+  .stage nav {display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}
+  .stage button {padding:11px 0;font-size:13px;gap:7px}
   .stage button span {font-size:9px}
 }
 @media(max-height:720px) and (orientation:portrait){
-  .art {width:24svh}
-  .copy h3 {margin:5px 0;font-size:5.5svh}
+  .art {width:20svh}
+  .copy h3 {font-size:5.2svh;margin:2px 0 6px}
   .copy p {font-size:13px}
-  .stage button {padding:9px 0}
+  .stage button {padding:8px 0}
 }
 @media(orientation:landscape) and (max-height:600px){
   .stage {padding:68px 5vw 10px}
@@ -56,6 +59,9 @@
   .stage nav {padding-right:60px}
 }
 @media(prefers-reduced-motion:reduce){.art{transition:none}}
+/* Scroll spacer: desktop 98svh/service, mobile 68svh/service */
+.spacer {height:calc(var(--count,6) * 98svh)}
+@media(max-width:760px) and (orientation:portrait){.spacer{height:calc(var(--count,6) * 68svh)}}
 .pages {display:grid}
 .page {grid-area:1/1;visibility:hidden;pointer-events:none}
 .page[aria-hidden=false] {visibility:visible;pointer-events:auto}
