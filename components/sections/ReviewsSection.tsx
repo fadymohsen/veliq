@@ -1,150 +1,101 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { HOMEPAGE_REVIEWS } from "@/lib/reviews";
-import ReviewCard from "@/components/ui/ReviewCard";
+import { useRef, useState, type CSSProperties } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { HOMEPAGE_REVIEWS, type Review } from "@/lib/reviews";
+import s from "./ReviewsSection.module.css";
 
-const AUTO_MS = 5000;
+const stories = HOMEPAGE_REVIEWS.map((review, i) => ({
+  ...review,
+  // Feature one complete sentence, keeping the original review as the source.
+  quote: review.text.split(/(?<=[.!?])\s+/)[[2, 1, 2][i]] ?? review.text,
+  color: ["#b49aff", "#79e9ec", "#ffb790"][i],
+}));
 
-// Each card gets its own scroll ref so they fire independently
-function ScrollCard({ review, index }: { review: import("@/lib/reviews").Review; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  // Offset margin progressively so card 0 triggers first, then 1, then 2
-  const margin = `0px 0px -${80 + index * 60}px 0px` as `${number}px ${number}px ${number}px ${number}px`;
-  const inView = useInView(ref, { once: true, margin });
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end center"] });
-  const y = useTransform(scrollYProgress, [0, 1], [80, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.6], [0.88, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
-
+function Ribbon({ progress }: { progress: MotionValue<number> }) {
+  const pan = useTransform(progress, [0, 1], ["-15%", "0%"]);
+  const twist = useTransform(progress, [0, .5, 1], [-6, 7, -4]);
+  const amplitude = useTransform(progress, [0, .33, .5, .67, 1], [1, .22, 1.2, .22, 1]);
+  const reduced = useReducedMotion();
   return (
-    <motion.div
-      ref={ref}
-      style={{ y, scale, opacity, height: "100%" }}
-      whileHover={{ y: -10, transition: { duration: 0.22, ease: "easeOut" } }}
-    >
-      <ReviewCard review={review} />
-    </motion.div>
+    <motion.svg aria-hidden="true" className={s.ribbon} viewBox="0 0 1600 300" preserveAspectRatio="none"
+      style={reduced ? {} : { x: pan, rotate: twist, scaleY: amplitude }}>
+      {Array.from({ length: 42 }, (_, i) => {
+        const n = i / 41;
+        return <path key={i} fill="none" stroke="currentColor" opacity={i % 10 === 0 ? .72 : .26}
+          d={`M0 150 C250 ${-220 + 550*n} 475 ${600 - 530*n} 810 150 S1260 ${-180 + 580*n} 1600 155`} />;
+      })}
+    </motion.svg>
+  );
+}
+
+function Story({ review, position, progress, active }: {
+  review: Review & { quote: string }; position: number; progress: MotionValue<number>; active: boolean;
+}) {
+  const reduced = useReducedMotion();
+  const center = (position + .5) / stories.length;
+  const delta = useTransform(progress, value => (Math.max(.5 / stories.length, Math.min(1 - .5 / stories.length, value)) - center) * stories.length);
+  const opacity = useTransform(delta, [-.58, -.42, .42, .58], [0, 1, 1, 0]);
+  const y = useTransform(delta, [-.65, -.32, .32, .65], ["65%", "0%", "0%", "-65%"]);
+  const rotateX = useTransform(delta, [-.65, -.32, .32, .65], [-52, 0, 0, 52]);
+  return (
+    <motion.figure className={s.story} aria-hidden={!active}
+      style={reduced ? {opacity: Number(active)} : {opacity: active ? opacity : 0, y, rotateX}}>
+      <blockquote>“{review.quote}”</blockquote>
+      <figcaption>{review.name}</figcaption>
+    </motion.figure>
   );
 }
 
 export default function ReviewsSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" });
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [paused, setPaused] = useState(false);
-  const dragStartX = useRef(0);
-
-  const total = HOMEPAGE_REVIEWS.length;
-
-  function goTo(next: number, dir?: number) {
-    setDirection(dir ?? (next > index ? 1 : -1));
-    setIndex((next + total) % total);
+  const track = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const modal = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({target: track, offset: ["start start", "end end"]});
+  useMotionValueEvent(scrollYProgress, "change", p => {
+    setActive(Math.max(0, Math.min(stories.length - 1, Math.floor(p * stories.length))));
+  });
+  const story = stories[active];
+  function jump(index: number) {
+    const el = track.current!;
+    const distance = el.offsetHeight - frame.current!.offsetHeight;
+    window.scrollTo({top: scrollY + el.getBoundingClientRect().top + distance * (index + .5) / stories.length, behavior: "instant"});
   }
-
-  // Auto-advance on mobile
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => goTo(index + 1, 1), AUTO_MS);
-    return () => clearInterval(t);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, paused]);
-
-  const variants = {
-    enter: (dir: number) => ({ x: dir * 48, opacity: 0, scale: 0.97 }),
-    center:              { x: 0,          opacity: 1, scale: 1    },
-    exit:  (dir: number) => ({ x: -dir * 48, opacity: 0, scale: 0.97 }),
-  };
-
   return (
-    <section ref={ref} className="w-full bg-black section-padding overflow-hidden">
-      <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-10">
-
-        {/* Header */}
-        <motion.div
-          className="flex items-end justify-between gap-4 flex-wrap"
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="flex flex-col gap-3">
-            {/* Star rating badge */}
-            <div className="flex items-center gap-2 w-fit px-3 py-1.5 rounded-full" style={{ background: "rgba(251,188,5,0.1)", border: "1px solid rgba(251,188,5,0.25)" }}>
-              <div className="flex gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#FBBC05">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                ))}
-              </div>
-              <span className="text-[13px] font-semibold text-[#FBBC05]">5.0 on Google</span>
-            </div>
-            <h2 className="heading-1 text-white">Clients Reviews</h2>
-          </div>
-          <Link href="/reviews" className="btn-outline text-sm inline-flex">
-            See all reviews
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </Link>
-        </motion.div>
-
-        {/* Desktop — each card scroll-triggered independently */}
-        <div className="hidden md:grid md:grid-cols-3 gap-5 items-stretch" style={{ gridAutoRows: "1fr" }}>
-          {HOMEPAGE_REVIEWS.map((review, i) => (
-            <ScrollCard key={review.name} review={review} index={i} />
+    <section id="stories" ref={track} aria-labelledby="stories-title" className={s.track}
+      style={{"--tone":story.color, height:`${100 + stories.length * 96}svh`} as CSSProperties}>
+      <div className={s.frame} ref={frame}>
+        <header>
+          <h2 id="stories-title">05 / Client stories</h2>
+          <Link href="/reviews">See all reviews ↗</Link>
+        </header>
+        <Ribbon progress={scrollYProgress}/>
+        <div className={s.rating}>
+          <span aria-label={`${story.rating} out of 5 stars`}>{"★".repeat(story.rating)}</span> Google review
+        </div>
+        <div className={s.quotes}>
+          {stories.map((r, i) => <Story key={r.name} review={r} position={i} progress={scrollYProgress} active={i===active}/>)}
+        </div>
+        <button className={s.read} onClick={()=>modal.current?.showModal()}>Read full review ＋</button>
+        <nav aria-label="Choose a client story">
+          <motion.div className={s.progress} style={{scaleX:scrollYProgress}}/>
+          {stories.map((r,i)=>(
+            <button key={r.name} onClick={()=>jump(i)} aria-current={i===active?"step":undefined}>
+              {r.avatar && <Image src={r.avatar} alt="" width={40} height={40}/>}
+              <span>{r.name}</span>
+            </button>
           ))}
-        </div>
-
-        {/* Mobile — animated card switcher with swipe */}
-        <div className="flex flex-col gap-5 md:hidden">
-          <div
-            className="relative"
-            style={{ height: 480 }}
-            onTouchStart={e => { dragStartX.current = e.touches[0].clientX; setPaused(true); }}
-            onTouchEnd={e => {
-              const delta = e.changedTouches[0].clientX - dragStartX.current;
-              if (delta < -40) goTo(index + 1, 1);
-              else if (delta > 40) goTo(index - 1, -1);
-              setTimeout(() => setPaused(false), 3000);
-            }}
-          >
-            <AnimatePresence custom={direction} mode="wait">
-              <motion.div
-                key={index}
-                custom={direction}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full"
-              >
-                <ReviewCard review={HOMEPAGE_REVIEWS[index]} clampText={false} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Dot indicators */}
-          <div className="flex items-center justify-center gap-2">
-            {HOMEPAGE_REVIEWS.map((_, i) => (
-              <motion.button
-                key={i}
-                onClick={() => { goTo(i); setPaused(true); setTimeout(() => setPaused(false), 3000); }}
-                animate={{ width: i === index ? 28 : 8, opacity: i === index ? 1 : 0.35 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="rounded-full h-2 cursor-pointer"
-                style={{ background: i === index ? "var(--accent-indigo)" : "rgba(255,255,255,0.4)" }}
-                aria-label={`Review ${i + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
+        </nav>
+        <dialog ref={modal} aria-labelledby="review-name" className={s.modal}>
+          <form method="dialog"><button aria-label="Close review">×</button></form>
+          <h3 id="review-name">{story.name}</h3>
+          <span>{"★".repeat(story.rating)}</span>
+          <p>{story.text}</p>
+          <Link href="/reviews">See all reviews ↗</Link>
+        </dialog>
       </div>
     </section>
   );

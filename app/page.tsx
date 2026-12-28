@@ -9,7 +9,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import LeadMagnetSection from "@/components/sections/LeadMagnetSection";
 import CtaSection from "@/components/sections/CtaSection";
 import { SERVICES } from "@/lib/services";
-import { PROJECTS } from "@/lib/projects";
+import { FEATURED_PROJECTS } from "@/lib/featured";
 import { BLOG_POSTS } from "@/lib/blog";
 import { JsonLd, faqSchema } from "@/components/seo/JsonLd";
 
@@ -28,13 +28,8 @@ export default function Home() {
       <HeroSection />
       <Journey />
       <div className={s.world}>
-        <ProjectOrbit projects={PROJECTS.slice(0, 6).map(
-          ({ slug, title, preview, description }) => ({ slug, title, preview, description })
-        )} />
-        <div className={s.chapter}>
-          <small>05 / Client stories</small>
-          <ReviewsSection />
-        </div>
+        <ProjectOrbit projects={FEATURED_PROJECTS} />
+        <ReviewsSection />
         <section className={s.chapter}>
           <small>06 / Services</small>
           <h2>What we do</h2>

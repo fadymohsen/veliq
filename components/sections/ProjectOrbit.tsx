@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
 import s from "./ProjectOrbit.module.css";
 
-type Slide = Pick<Project, "slug" | "title" | "preview" | "description">;
+type Slide = Pick<Project, "url" | "title" | "preview" | "description">;
 const number = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function ProjectOrbit({ projects }: { projects: Slide[] }) {
@@ -107,7 +107,7 @@ export default function ProjectOrbit({ projects }: { projects: Slide[] }) {
             const side = Number(Math.sin(angle).toFixed(5));
             const front = i === index;
             return (
-              <button type="button" key={item.slug} aria-label={front ? "Open " + item.title : "Show " + item.title}
+              <button type="button" key={item.url} aria-label={front ? "Open " + item.title : "Show " + item.title}
                 tabIndex={-1} aria-hidden={depth < 0}
                 className={s.slide}
                 style={{
@@ -128,15 +128,15 @@ export default function ProjectOrbit({ projects }: { projects: Slide[] }) {
         <button aria-label="Previous project" onClick={()=>step(-1)}>←</button>
         <div>
           {projects.map((item,i) => (
-            <button key={item.slug} aria-label={"Select " + item.title} aria-current={index===i ? "true" : undefined}
+            <button key={item.url} aria-label={"Select " + item.title} aria-current={index===i ? "true" : undefined}
               onClick={()=>select(i)}>{number(i)}</button>
           ))}
         </div>
         <button aria-label="Next project" onClick={()=>step(1)}>→</button>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <div className={s.caption} key={selected.slug}>
-          <h2><Link ref={projectLink} href={`/projects/${selected.slug}`}>{selected.title} <span>↗</span></Link></h2>
+        <div className={s.caption} key={selected.url}>
+          <h2><a ref={projectLink} href={selected.url} target="_blank" rel="noopener noreferrer">{selected.title}&nbsp;<span>↗</span></a></h2>
           <p>{selected.description}</p>
         </div>
       </div>
