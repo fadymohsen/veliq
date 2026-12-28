@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import s from "./LeadMagnet.module.css";
 import Link from "next/link";
 import { COUNTRY_CODES, validatePhone, findCountryByCode } from "@/lib/country-codes";
 
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
-
-const AUDIT_ITEMS = [
-  "Your top 20 commercial-intent keywords, and where you actually rank",
-  "Technical SEO health score: indexing issues, speed, mobile-usability",
-  "Your content gap map, pages that should exist and don't",
-  "Competitor comparison: domain authority versus your 3 closest competitors",
+const items = [
+  ["Keyword rankings", "Where you rank for 20 searches that signal buying intent."],
+  ["Technical issues", "Speed, mobile usability and pages Google can’t index."],
+  ["Content gaps", "Questions your customers ask that your site doesn’t answer."],
+  ["Competitor comparison", "How your domain authority compares with three close competitors."],
 ];
 
 function CloseIcon() {
@@ -22,8 +20,9 @@ function CloseIcon() {
   );
 }
 
-function AuditModal({ onClose }: { onClose: () => void }) {
-  const [form, setForm] = useState({ name: "", email: "", countryCode: "EG", whatsapp: "", website: "", hp: "" });
+function AuditModal({ website, onClose }: { website: string; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [form, setForm] = useState({ name: "", email: "", countryCode: "EG", whatsapp: "", website, hp: "" });
   const [formLoadedAt] = useState(() => Date.now());
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -31,10 +30,10 @@ function AuditModal({ onClose }: { onClose: () => void }) {
   const [phoneError, setPhoneError] = useState("");
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    const node = dialog.current!;
+    node.showModal();
+    return () => node.close();
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -68,19 +67,9 @@ function AuditModal({ onClose }: { onClose: () => void }) {
   const inputStyle: React.CSSProperties = { borderColor: "rgb(40,40,40)" };
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      style={{ backgroundColor: "rgba(0,0,0,0.7)" }}
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Request a free SEO audit"
-        onClick={(e) => e.stopPropagation()}
-        className="relative flex w-full max-w-[440px] flex-col gap-5 rounded-[20px] p-8"
-        style={{ backgroundColor: "rgb(14,14,14)", border: "1px solid rgb(28,28,28)" }}
-      >
+    <dialog ref={dialog} className={s.dialog} aria-label="Request a free SEO audit"
+      onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="relative flex flex-col gap-5 p-6 sm:p-8">
         <button
           type="button"
           onClick={onClose}
@@ -130,11 +119,11 @@ function AuditModal({ onClose }: { onClose: () => void }) {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="para-14" style={{ color: "rgb(201,201,201)" }}>Full name</label>
+                <label htmlFor="audit-name" className="para-14" style={{ color: "rgb(201,201,201)" }}>Full name</label>
                 <input
                   type="text"
                   required
-                  placeholder="Your name"
+                  id="audit-name" placeholder="Your name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="bg-[rgb(20,20,20)] text-white rounded-[12px] px-4 py-3 text-sm outline-none border transition-colors"
@@ -145,11 +134,11 @@ function AuditModal({ onClose }: { onClose: () => void }) {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="para-14" style={{ color: "rgb(201,201,201)" }}>Email</label>
+                <label htmlFor="audit-email" className="para-14" style={{ color: "rgb(201,201,201)" }}>Email</label>
                 <input
                   type="email"
                   required
-                  placeholder="you@company.com"
+                  id="audit-email" placeholder="you@company.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="bg-[rgb(20,20,20)] text-white rounded-[12px] px-4 py-3 text-sm outline-none border transition-colors"
@@ -160,9 +149,9 @@ function AuditModal({ onClose }: { onClose: () => void }) {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="para-14" style={{ color: "rgb(201,201,201)" }}>WhatsApp number</label>
+                <label htmlFor="audit-phone" className="para-14" style={{ color: "rgb(201,201,201)" }}>WhatsApp number</label>
                 <div className="flex gap-2">
-                  <select
+                  <select aria-label="Country code"
                     value={form.countryCode}
                     onChange={(e) => { setForm({ ...form, countryCode: e.target.value }); setPhoneError(""); }}
                     className="bg-[rgb(20,20,20)] text-white rounded-[12px] px-2 py-3 text-sm outline-none border transition-colors shrink-0"
@@ -179,7 +168,7 @@ function AuditModal({ onClose }: { onClose: () => void }) {
                   <input
                     type="tel"
                     required
-                    placeholder="1035828728"
+                    id="audit-phone" placeholder="1035828728"
                     value={form.whatsapp}
                     onChange={(e) => { setForm({ ...form, whatsapp: e.target.value.replace(/[^\d]/g, "") }); setPhoneError(""); }}
                     className="bg-[rgb(20,20,20)] text-white rounded-[12px] px-4 py-3 text-sm outline-none border transition-colors flex-1 min-w-0"
@@ -194,11 +183,11 @@ function AuditModal({ onClose }: { onClose: () => void }) {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="para-14" style={{ color: "rgb(201,201,201)" }}>Website link</label>
+                <label htmlFor="audit-website" className="para-14" style={{ color: "rgb(201,201,201)" }}>Website link</label>
                 <input
                   type="text"
                   required
-                  placeholder="https://yoursite.com"
+                  id="audit-website" placeholder="https://yoursite.com"
                   value={form.website}
                   onChange={(e) => setForm({ ...form, website: e.target.value })}
                   className="bg-[rgb(20,20,20)] text-white rounded-[12px] px-4 py-3 text-sm outline-none border transition-colors"
@@ -220,96 +209,67 @@ function AuditModal({ onClose }: { onClose: () => void }) {
                 className="w-full rounded-full text-white font-semibold transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ backgroundColor: "rgb(99,102,241)", fontSize: 14, fontWeight: 600, padding: "13px 0" }}
               >
-                {sending ? "Sending..." : "Get My Free Audit"}
+                {sending ? "Sending..." : "Request my free audit"}
               </button>
             </form>
           </>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }
 
 export default function LeadMagnetSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
+  const [website, setWebsite] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
+  const [error, setError] = useState("");
+
+  function start(e: React.FormEvent) {
+    e.preventDefault();
+    const address = website.trim();
+    try {
+      const url = new URL(/^https?:\/\//i.test(address) ? address : "https://" + address);
+      if (!url.hostname.includes(".") || url.username || url.password || /\s/.test(address)) throw new Error();
+      setWebsite(url.href);
+      setModalOpen(true);
+    } catch {
+      setError("Enter your website address, for example yoursite.com.");
+    }
+  }
 
   return (
-    <section ref={ref} className="w-full bg-black section-padding">
-      <div className="w-full max-w-[1200px] mx-auto">
-        <motion.div
-          className="rounded-[24px] overflow-hidden"
-          style={{
-            background: "linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(45,212,191,0.08) 100%)",
-            border: "1px solid rgba(99,102,241,0.2)",
-          }}
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: EASE }}
-        >
-          <div className="flex flex-col lg:flex-row gap-10 p-8 lg:p-12">
-
-            {/* Left */}
-            <div className="flex flex-col gap-6 lg:w-[55%]">
-              <div className="flex flex-col gap-3">
-                <span className="section-label text-[var(--accent-indigo)]">Website Development + SEO</span>
-                <h2
-                  className="text-white font-semibold tracking-[-0.04em] leading-[1.1]"
-                  style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)" }}
-                >
-                  Websites built to rank from day one.
-                </h2>
-                <p className="text-[var(--text-body)] text-base md:text-[15px] leading-[1.7] max-w-[48ch]">
-                  Most websites are built first and optimized later. We do both at the same time.
-                  Every site we develop is engineered for search engines from the first line of code,
-                  so you launch with speed, structure, and rankings from day one.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-start gap-3">
-                <Link href="/website-development-with-seo" className="btn-primary text-[15px]">
-                  Know More
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(true)}
-                  className="btn-outline text-sm"
-                >
-                  Get Your Free Audit
-                </button>
-              </div>
-            </div>
-
-            {/* Right — what's included in the audit */}
-            <div className="flex flex-col gap-4 lg:w-[45%]">
-              <span className="text-[var(--text-faint)] text-[11px] font-bold tracking-[0.1em] uppercase">
-                What you&apos;ll receive
-              </span>
-              {AUDIT_ITEMS.map((item, i) => (
-                <motion.div
-                  key={i}
-                  className="flex items-start gap-3"
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.2 + i * 0.08, ease: EASE }}
-                >
-                  <span className="shrink-0 mt-1 flex items-center justify-center rounded-full w-5 h-5 bg-[var(--accent-indigo)]/20 text-[var(--accent-indigo)] text-[10px] font-bold">
-                    {i + 1}
-                  </span>
-                  <span className="text-[var(--text-secondary)] text-[15px] md:text-sm leading-[1.55]">{item}</span>
-                </motion.div>
-              ))}
-            </div>
-
-          </div>
-        </motion.div>
+    <section id="audit" className={s.audit} aria-labelledby="audit-title">
+      <div className={s.offer}>
+        <small>Free SEO audit</small>
+        <h2 id="audit-title">Who’s getting <em>your clicks?</em></h2>
+        <p>See where competitors outrank you on Google and what to fix first.</p>
+        <form onSubmit={start} className={s.entry}>
+          <label>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+            </svg>
+            <input aria-label="Your website address" inputMode="url" autoComplete="url"
+              required placeholder="yoursite.com" value={website} aria-invalid={!!error}
+              onChange={e=>{setWebsite(e.target.value);setError("");}}/>
+          </label>
+          <button type="submit" aria-haspopup="dialog">Get my free audit <span>→</span></button>
+        </form>
+        {error && <div role="alert" className={s.error}>{error}</div>}
+        <div className={s.note}>Free report by email within 48 hours</div>
+        <Link href="/website-development-with-seo">Explore web development with SEO ↗</Link>
       </div>
-
-      {modalOpen && <AuditModal onClose={() => setModalOpen(false)} />}
+      <div className={s.report}>
+        <h3>Inside your report</h3>
+        <ul>
+          {items.map(([title,detail])=>(
+            <li key={title}>
+              <span aria-hidden="true">✓</span>
+              <div><strong>{title}</strong><p>{detail}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {modalOpen && <AuditModal website={website} onClose={()=>setModalOpen(false)}/>}
     </section>
   );
 }

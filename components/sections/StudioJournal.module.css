@@ -1,0 +1,67 @@
+.track {position:relative;background:#03030a;color:white}
+.stage {
+  position:sticky;top:0;isolation:isolate;overflow:hidden;
+  min-height:100svh;display:flex;flex-direction:column;
+  padding:clamp(84px,12svh,146px) 7vw 5svh;
+}
+.gallery,.cover,.photo,.gallery:after {position:absolute;inset:0}
+.gallery {z-index:-1;overflow:hidden}
+.gallery img {object-fit:cover;object-position:center}
+.gallery:after {
+  content:"";
+  background:linear-gradient(90deg,#03030af5,#060716cc 37%,#06071633 80%),
+    linear-gradient(#03030a 0%,transparent 30%,transparent 53%,#03030afc 100%);
+}
+.stage header,.layout,.stage nav {width:100%;max-width:1560px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.stage h2,.stage small,.stage b {font:11px monospace;letter-spacing:.14em;text-transform:uppercase}
+.stage h2,.stage b {color:#ccbfff}
+.stage h2:before {content:"";display:inline-block;width:32px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+.stage header a {font-size:14px}
+.stage header a:hover,.read:hover {color:#d3baff}
+.layout {flex:1;padding:4svh 0}
+.layout article {width:min(57vw,890px);animation:enter .5s ease-out}
+.layout small {color:#edeafa;letter-spacing:.1em}
+.layout small span {color:#c6a8ff;margin:0 9px}
+.layout h3 {font-size:min(5.45vw,9svh,96px);line-height:1.03;letter-spacing:-.067em;font-weight:500;margin:20px 0;text-wrap:balance}
+.layout p {font-size:clamp(15px,1.25vw,20px);line-height:1.55;max-width:510px;color:#dbdae4}
+.read {display:inline-flex;gap:22px;align-items:center;margin-top:3svh;border-bottom:1px solid #c6afff;font-size:15px;padding-bottom:7px}
+.read span {transition:transform .3s}
+.read:hover span {transform:translate(3px,-3px)}
+.folio {align-self:flex-end;font:italic min(17vw,29svh)/.95 Georgia,serif;letter-spacing:-.095em;color:#fff2;-webkit-text-stroke:1px #fff9;padding-right:.1em;animation:turn .6s ease-out}
+.stage nav {position:relative;border-top:1px solid #ffffff42}
+.stage button {display:flex;align-items:center;flex:1;gap:1.2vw;text-align:left;cursor:pointer;padding:20px 0 0;font-size:clamp(13px,1.2vw,19px);opacity:.68;transition:opacity .25s}
+.stage button:is([aria-current],:hover) {opacity:1}
+.stage button img {width:min(7vw,96px);aspect-ratio:16/9;object-fit:cover;border-radius:4px;filter:grayscale(1)}
+.stage button[aria-current] img {filter:none;outline:1px solid #d5c6ff;outline-offset:3px}
+.stage b {margin-right:7px}
+.line {height:2px;position:absolute;top:-1px;width:100%;background:#cfbaff;box-shadow:0 0 10px #ab78ff;transform-origin:left}
+@keyframes enter {from{opacity:0;transform:translateY(20px)}}
+@keyframes turn {from{opacity:0;transform:translateY(-30px) rotate(8deg)}}
+@media(max-width:760px) and (orientation:portrait){
+ .stage {padding:86px 6vw 82px}
+ .stage h2,.stage small {font-size:10px;letter-spacing:.07em}
+ .stage h2:before {width:16px;margin-right:6px}
+ .stage header a {font-size:12px}
+ .gallery:after {background:linear-gradient(#03030a,#03030a44 21%,#03030ac9 40%,#03030aef 78%,#03030a)}
+ .gallery img {object-position:56% center}
+ .layout {align-items:flex-end;position:relative;padding:3svh 0 4svh}
+ .layout article {width:100%}
+ .layout h3 {font-size:min(10vw,5.5svh);margin:12px 0}
+ .layout p {font-size:14px;line-height:1.45}
+ .folio {position:absolute;top:3svh;right:0;font-size:min(21vw,10svh)}
+ .stage button {flex-direction:column;align-items:flex-start;font-size:11px;padding-top:15px}
+ .stage button img {width:86%}
+ .stage button span {margin-top:6px}
+ .stage b {display:none}
+ .read {margin-top:2svh;font-size:14px}
+}
+@media(max-height:720px) and (orientation:portrait){.folio {display:none}.stage button img{width:67%}}
+@media(max-height:550px) and (orientation:landscape){
+ .stage {padding:68px 5vw 10px}
+ .layout {padding:8px 0}
+ .layout h3 {font-size:7.4svh;margin:6px 0}
+ .layout p,.stage button img {display:none}
+ .read {margin-top:5px}
+ .stage button {font-size:12px;padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.layout article,.folio{animation:none}}

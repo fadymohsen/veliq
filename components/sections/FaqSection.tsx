@@ -1,100 +1,65 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import Link from "next/link";
+import s from "./FaqSection.module.css";
 
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
-const EASE_ALT = [0.16, 1, 0.3, 1] as [number, number, number, number];
+type Group = {
+  title: string;
+  action: string;
+  href: string;
+  questions: { q: string; a: string }[];
+};
 
+const icons = [
+  "M4 4h16v16H4z M4 9h16 M7 6.5h.1 M10 6.5h.1 M12 13l6 2-2 1-1 2z",
+  "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2z M7 3v4 M17 3v4 M3 10h18 M8 15l3 3 5-5",
+  "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5 M7 13l3-3 2 2 2-4",
+];
 
-function PlusIcon({ open }: { open: boolean }) {
-  return (
-    <motion.div
-      className="shrink-0 flex items-center justify-center rounded-full w-8 h-8 bg-[var(--accent-indigo)]"
-      animate={{ rotate: open ? 45 : 0 }}
-      transition={{ duration: 0.22 }}
-    >
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-        <path d="M6 1V11M1 6H11" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    </motion.div>
-  );
-}
-
-function FaqItem({ q, a, open, onToggle, id }: { q: string; a: string; open: boolean; onToggle: () => void; id: string }) {
-  const panelId = `faq-panel-${id}`;
-  return (
-    <div className="rounded-[14px] overflow-hidden bg-[var(--surface-card)] border border-[rgb(24,24,24)]">
-      <button
-        onClick={onToggle}
-        aria-expanded={open}
-        aria-controls={panelId}
-        className="w-full flex items-center justify-between px-5 py-4 gap-4 text-left cursor-pointer"
-      >
-        <span className="text-white text-[15px] font-semibold tracking-[-0.03em]">
-          {q}
-        </span>
-        <PlusIcon open={open} />
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="content"
-            id={panelId}
-            role="region"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <p className="px-5 pb-5 text-[15px] md:text-sm text-[var(--text-secondary)] leading-[1.6]">
-              {a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-export default function FaqSection({ faqs }: { faqs: { q: string; a: string }[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
-  const [openIndex, setOpenIndex] = useState(0);
+export default function FaqSection({ groups }: { groups: Group[] }) {
+  const [topic, setTopic] = useState(0);
+  const [open, setOpen] = useState(0);
 
   return (
-    <section ref={ref} className="w-full bg-black section-padding">
-      <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-20">
-        <motion.h2
-          className="heading-1 text-white"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: EASE_ALT }}
-        >
-          FAQ.
-        </motion.h2>
-
-        <div className="flex flex-col gap-2">
-          {faqs.map((faq, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: i * 0.07, ease: EASE }}
-            >
-              <FaqItem
-                q={faq.q}
-                a={faq.a}
-                open={openIndex === i}
-                onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
-                id={String(i)}
-              />
-            </motion.div>
+    <section id="faq" className={s.faq} aria-labelledby="faq-heading">
+      <div className={s.intro}>
+        <small>08 / Frequently asked questions</small>
+        <h2 id="faq-heading">Ask <span>VELIQ.</span></h2>
+        <div className={s.topics} role="group" aria-label="FAQ topics">
+          {groups.map(({title}, i) => (
+            <button key={title} aria-pressed={topic === i} aria-controls={`topic-${i}`}
+              onClick={() => { setTopic(i); setOpen(0); }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                <path d={icons[i]}/>
+              </svg>
+              {title}<span aria-hidden="true">→</span>
+            </button>
           ))}
         </div>
       </div>
+      {groups.map((group, i) => (
+        <div className={s.panel} key={group.title} hidden={i !== topic} id={`topic-${i}`}>
+          {group.questions.map(({q,a}, j) => {
+            const expanded = j === open;
+            const id = `answer-${i}-${j}`;
+            return (
+              <div key={q} className={s.item}>
+                <h3>
+                  <button aria-expanded={expanded} aria-controls={id} onClick={()=>setOpen(expanded ? -1 : j)}>
+                    <span aria-hidden="true">0{j+1}</span>{q}<i aria-hidden="true"/>
+                  </button>
+                </h3>
+                <div className={s.answer} id={id} aria-hidden={!expanded}>
+                  <div><p>{a}</p></div>
+                </div>
+              </div>
+            );
+          })}
+          <Link className={s.action} href={group.href}>{group.action} <span>↗</span></Link>
+        </div>
+      ))}
+      <div className={s.help}>Still have a question? <a href="https://www.instagram.com/veliq.co/" target="_blank" rel="noopener noreferrer">DM @veliq.co ↗</a></div>
     </section>
   );
 }
