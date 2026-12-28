@@ -75,14 +75,11 @@ export default function Footer() {
               admin@veliq.co
             </a>
             <a
-              href="tel:+201551164671"
+              href="tel:+201035828728"
               className="text-sm text-[var(--text-body-light)] hover:text-white transition-colors w-fit"
             >
-              +20 155 116 4671
+              +20 103 582 8728
             </a>
-            <span className="text-sm text-[var(--text-body-light)]">
-              8 Samoiel Markos St, Shobra<br />Cairo, Egypt
-            </span>
           </div>
 
           <BackToTopButton />

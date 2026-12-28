@@ -16,7 +16,7 @@ export const organizationSchema = {
   logo: "https://www.veliq.co/branding/colored-logo.png",
   description: "VELIQ is a digital growth agency based in Cairo, Egypt. We build websites and mobile apps, run SEO and Google Business Profile, social media, media buying, marketing strategy, WhatsApp automation and white-label development — in Arabic and English. We serve businesses in Egypt, Saudi Arabia, the UAE, the UK, Europe and the US.",
   email: "admin@veliq.co",
-  telephone: "+201551164671",
+  telephone: "+201035828728",
   address: {
     "@type": "PostalAddress",
     streetAddress: "8 Samoiel Markos St, Shobra",
@@ -70,7 +70,7 @@ export const localBusinessSchema = {
   image: "https://www.veliq.co/branding/colored-logo.png",
   description: "VELIQ is a digital growth agency in Cairo, Egypt offering website development, mobile apps, SEO, social media, media buying, marketing strategy, WhatsApp automation and white-label development in Arabic and English.",
   email: "admin@veliq.co",
-  telephone: "+201551164671",
+  telephone: "+201035828728",
   address: {
     "@type": "PostalAddress",
     streetAddress: "8 Samoiel Markos St, Shobra",

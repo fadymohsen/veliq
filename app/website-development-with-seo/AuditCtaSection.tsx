@@ -170,7 +170,7 @@ function AuditModal({ onClose }: { onClose: () => void }) {
                   <input
                     type="tel"
                     required
-                    placeholder="1551164671"
+                    placeholder="1035828728"
                     value={form.whatsapp}
                     onChange={(e) => { setForm({ ...form, whatsapp: e.target.value.replace(/[^\d]/g, "") }); setPhoneError(""); }}
                     className="bg-[rgb(20,20,20)] text-white rounded-[12px] px-4 py-3 text-sm outline-none border transition-colors flex-1 min-w-0"

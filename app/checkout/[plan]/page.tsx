@@ -211,7 +211,7 @@ function WhatsAppIcon({ size = 26 }: { size?: number }) {
   );
 }
 
-const WHATSAPP_PHONE = "201551164671";
+const WHATSAPP_PHONE = "201035828728";
 
 export default function CheckoutPage({ params }: { params: Promise<{ plan: string }> }) {
   const { plan: planSlug } = use(params);

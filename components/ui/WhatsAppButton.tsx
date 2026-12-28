@@ -1,4 +1,4 @@
-const PHONE = "201551164671"; // +20 155 116 4671
+const PHONE = "201035828728"; // +20 103 582 8728
 const MESSAGE = "Hi VELIQ! I'd like to know more about your services.";
 
 export default function WhatsAppButton() {
@@ -18,7 +18,7 @@ export default function WhatsAppButton() {
         className="hidden md:flex items-center rounded-full px-4 py-2 text-sm font-semibold text-white opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
         style={{ background: "rgba(20,20,20,0.92)", border: "1px solid rgba(255,255,255,0.1)", whiteSpace: "nowrap" }}
       >
-        +20 155 116 4671
+        +20 103 582 8728
       </span>
 
       {/* Icon button */}
