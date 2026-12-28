@@ -52,3 +52,23 @@
  .page .combo {background:linear-gradient(#030411aa,#06061deb),url('/veliq-studio.webp') center/cover}
 }
 @media(prefers-reduced-motion:reduce){.page *{transition:none!important}}
+
+@media(max-width:800px){
+ .gallery article {animation:none}
+ .gallery article a {display:inline-flex;align-items:center;min-height:44px}
+ .page .gallery p {margin:16px 0}
+ .page .gallery small {margin-bottom:14px}
+ .gallery {margin-top:32px}
+}
+@media(max-width:800px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+ .stage {display:block;top:84px;z-index:1;height:min(49vw,26svh);border-radius:18px;box-shadow:0 -65px 0 35px #03040a,0 0 0 12px #03040a,0 18px 24px #03040a}
+ .stage img {transition:opacity .32s ease,transform .55s ease-out;transform:scale(1.04)}
+ .stage div {background:#0008;box-shadow:0 0 5px #0006}
+ .stage span {background:linear-gradient(90deg,#bb9cff,#8dfff7);transition-duration:.32s}
+ .gallery article img {display:none}
+ .gallery article {padding:32px 0;scroll-margin-top:calc(100px + min(49vw,26svh))}
+ .gallery article:last-child {padding-bottom:52px}
+ .stage {margin-bottom:350px}
+ .stage + div {margin-top:-350px}
+ .gallery a {scroll-margin-top:calc(100px + min(49vw,26svh))}
+}

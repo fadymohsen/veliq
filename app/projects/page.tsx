@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
 import ProjectCard from "@/components/ui/ProjectCard";
-import { PROJECTS } from "@/lib/projects";
+import { PORTFOLIO } from "@/lib/projects";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
 
 export const metadata = {
@@ -34,7 +34,7 @@ export default function ProjectsPage() {
           <h1 className="heading-1 text-white">Projects</h1>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[10px] gap-y-10">
-          {PROJECTS.map((p) => (
+          {PORTFOLIO.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>

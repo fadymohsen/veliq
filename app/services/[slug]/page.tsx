@@ -3,7 +3,7 @@ import Footer from "@/components/sections/Footer";
 import Link from "next/link";
 import Image from "next/image";
 import { SERVICES, getService } from "@/lib/services";
-import { PROJECTS } from "@/lib/projects";
+import { PORTFOLIO } from "@/lib/projects";
 import { BLOG_POSTS } from "@/lib/blog";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { JsonLd, serviceSchema, faqSchema, breadcrumbSchema } from "@/components/seo/JsonLd";
@@ -366,7 +366,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         {/* Related Projects */}
         {(() => {
-          const related = PROJECTS.filter((p) => p.category === service.title);
+          const related = PORTFOLIO.filter((p) => p.category === service.title);
           if (related.length === 0) return null;
           return (
             <div className="flex flex-col gap-8">

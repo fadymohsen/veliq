@@ -10,20 +10,32 @@ export default function Gallery({images,children}:{images:string[],children:Reac
 
   useEffect(()=>{
     const articles = list.current!.querySelectorAll("article");
-    const observer = new IntersectionObserver(entries=>{
-      for(const entry of entries) {
-        if(entry.isIntersecting) setActive(Array.from(articles).indexOf(entry.target as HTMLElement));
-      }
-    },{rootMargin:"-48% 0px -48% 0px"});
-    articles.forEach(article=>observer.observe(article));
-    return ()=>observer.disconnect();
+    let observer: IntersectionObserver;
+    const connect = () => {
+      observer?.disconnect();
+      const height = document.documentElement.clientHeight;
+      const mobile = window.matchMedia("(max-width:800px)").matches;
+      const line = Math.round(height * (mobile ? .56 : .5));
+      observer = new IntersectionObserver(entries=>{
+        for(const entry of entries) {
+          if(entry.isIntersecting) setActive(Array.from(articles).indexOf(entry.target as HTMLElement));
+        }
+      },{rootMargin:`-${line}px 0px -${height-line-1}px 0px`});
+      articles.forEach(article=>observer.observe(article));
+    };
+    connect();
+    window.addEventListener("resize",connect);
+    return ()=>{
+      observer.disconnect();
+      window.removeEventListener("resize",connect);
+    };
   },[]);
 
   return (
     <div className={s.gallery}>
       <div className={s.stage} aria-hidden="true">
         {images.map((src,i)=>(
-          <Image key={src} src={src} fill alt="" sizes="45vw" data-active={active===i}/>
+          <Image key={src} src={src} fill alt="" sizes="(max-width:800px) 88vw, 45vw" data-active={active===i}/>
         ))}
         <div>
           <span style={{width:100/images.length+"%",transform:`translateX(${active*100}%)`}}/>

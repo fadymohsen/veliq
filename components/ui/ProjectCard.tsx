@@ -2,11 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: Pick<Project, "slug" | "title" | "url" | "category" | "preview" | "description"> & { external?: boolean } }) {
   const domain = project.url.replace(/^https?:\/\/(www\.)?/, "");
 
   return (
-    <Link href={`/projects/${project.slug}`} className="flex flex-col gap-3 group w-full transition-transform duration-300 hover:-translate-y-1">
+    <Link href={project.external ? project.url : `/projects/${project.slug}`} className="flex flex-col gap-3 group w-full transition-transform duration-300 hover:-translate-y-1">
 
       {/* Browser shell */}
       <div
@@ -37,6 +37,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             alt={`${project.title} website screenshot: ${project.description.slice(0, 80)}`}
             fill
             sizes="(max-width: 640px) 100vw, 50vw"
+            style={project.preview.startsWith("/clients/") ? {objectFit:"contain", objectPosition:"center", padding:"12%", background:"#eee"} : undefined}
             className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
           <span
