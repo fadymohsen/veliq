@@ -1,416 +1,169 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Footer from "@/components/sections/Footer";
 import { openContactPopup } from "@/lib/popup";
+import { FEATURED_PROJECTS } from "@/lib/featured";
+import s from "./About.module.css";
 
-/* ── Palette — restrained: neutrals + one accent, Vercel-style ──────── */
-const INDIGO = "rgb(99,102,241)";
-
-/* ── Data ─────────────────────────────────────────────────────────── */
-const STATS = [
-  { value: "3",    label: "Countries" },
-  { value: "20+",  label: "Happy Clients" },
+const name = [
+  ["Velocity", "We get working software in your hands early. Every two weeks, you can try the latest build and tell us what needs to change.", "#b8a3ff"],
+  ["Elite", "The details a customer never mentions can decide the sale. We test the booking flow on a phone, check the checkout and make sure each confirmation arrives.", "#75e2ff"],
+  ["IQ", "We follow the numbers back to a decision. If more people visit but bookings stay flat, we check where they leave before recommending more ad spend.", "#89f4cd"],
 ];
 
-/* Equation tokens — "Elite" is ONE token rendered with two inner spans.
-   One committed accent (indigo) carries all three emphasis words — no rainbow. */
-const EQ_TOKENS: { node: React.ReactNode; delay: number }[] = [
-  { node: <span style={{ color: "white", fontWeight: 800 }}>VELIQ</span>, delay: 0 },
-  { node: <span style={{ color: "rgba(255,255,255,0.25)" }}>=</span>, delay: 0.12 },
-  { node: <span style={{ color: INDIGO, fontWeight: 800 }}>Velocity</span>, delay: 0.24 },
-  { node: <span style={{ color: "rgba(255,255,255,0.25)" }}>+</span>, delay: 0.36 },
-  { node: <span style={{ color: INDIGO, fontWeight: 800 }}>Elite</span>, delay: 0.48 },
-  { node: <span style={{ color: "rgba(255,255,255,0.25)" }}>+</span>, delay: 0.60 },
-  { node: <span style={{ color: INDIGO, fontWeight: 800 }}>IQ</span>, delay: 0.72 },
+const principles = [
+  ["Speed", "We agree on the next milestone and show you working progress along the way."],
+  ["Accuracy", "We test the actions that matter to your business, from submitting an enquiry to recording a payment."],
+  ["Transparency", "You get a weekly update, a monthly strategy conversation and a quarterly review of what changed and why."],
+  ["Dedication", "Your dedicated team connects the people building your product with the people bringing customers to it."],
+  ["Intelligence", "We look at qualified leads, bookings and revenue to decide where to spend the next hour or the next dollar."],
+  ["Professionalism", "When a plan needs to change, we explain the tradeoffs and give you a clear recommendation."],
 ];
 
-const NAME_CARDS = [
-  { letter: "V",  title: "Velocity",              desc: "We move with urgency and intent" },
-  { letter: "E",  title: "Elite",                 desc: "Premium standards, not premium ego" },
-  { letter: "IQ", title: "Intelligence & Precision", desc: "Data-driven, measured, deliberate" },
-];
-
-const VALUES = [
-  { title: "Speed",           desc: "We move fast without cutting corners. Every deadline is a promise, not a suggestion." },
-  { title: "Accuracy",        desc: "Every deliverable, every decision, every client interaction is measured against real outcomes." },
-  { title: "Transparency",    desc: "No black boxes. Weekly pulse, monthly strategy, quarterly review. You always know where you stand." },
-  { title: "Dedication",      desc: "Every client gets a dedicated team. Not tasks. Not packages. A team that owns your digital presence." },
-  { title: "Intelligence",    desc: "We educate first, sell second. Every claim connects to a result or a client benefit." },
-  { title: "Professionalism", desc: "Confident, direct, warm. Never arrogant. Never vague. We speak with precision and care." },
-];
-
-const PROBLEMS = [
-  { problem: '"Nothing is connected"',              solution: "Full-channel alignment under one dedicated team: web, social, ads, and brand, all moving together." },
-  { problem: '"I don\'t know what they\'re doing"', solution: "Radical transparency through educated reporting. Weekly pulse, monthly strategy, and quarterly review." },
-  { problem: '"I can\'t measure the growth"',       solution: "Outcome-based KPIs tied to real business metrics: bookings, qualified leads, and revenue, not vanity numbers." },
-];
-
-/* ── Shared animation helpers ─────────────────────────────────────── */
-const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
-
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 28 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.75, delay, ease },
-  };
-}
-
-function Label({ children }: { children: React.ReactNode }) {
+function NameStudy() {
+  const [active, setActive] = useState(0);
   return (
-    <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.4)" }}>
-      {children}
-    </span>
+    <section className={s.study} aria-label="What VELIQ means">
+      <div className={s.sculpture} style={{color:name[active][2]}} aria-hidden="true">
+        <svg viewBox="-260 -260 520 520" fill="none" stroke="currentColor">
+          {Array.from({length:48},(_,i)=>(
+            <rect key={i} x="-124" y="-124" width="248" height="248" rx={active===0?95:active===1?32:124}
+              opacity={.28+i*.012} strokeWidth="1.25"
+              style={{transform:[
+                `rotate(${i*2.8}deg) translateX(${i*1.6}px) scaleY(.55)`,
+                `rotate(${45+i*1.8}deg) scale(${.44+i*.019})`,
+                `rotate(${i*7.5}deg) translateX(85px) scaleX(.84)`
+              ][active]}}/>
+          ))}
+        </svg>
+      </div>
+      <div className={s.words}>
+        <small>02 / Inside the name</small>
+        <h2>What makes<br/>us VELIQ?</h2>
+        <div role="group" aria-label="Explore our name" className={s.switcher}>
+          {name.map(([title],i)=>(
+            <button key={title} aria-pressed={i===active} onClick={()=>setActive(i)}>{title}</button>
+          ))}
+        </div>
+        <div aria-live="polite"><p key={active}>{name[active][1]}</p></div>
+      </div>
+    </section>
   );
 }
 
-function SectionHeading({ children, inView }: { children: React.ReactNode; inView: boolean }) {
+function ClientReel() {
+  const strip = useRef<HTMLDivElement>(null);
+  const [index,setIndex] = useState(0);
+  const count = FEATURED_PROJECTS.length;
+
+  function move(step:number) {
+    const el = strip.current;
+    if (!el) return;
+    const next = (index+step+count)%count;
+    el.scrollTo({left:next*(el.scrollWidth-el.clientWidth)/(count-1)});
+  }
+
   return (
-    <motion.h2
-      className="text-white"
-      style={{ fontSize: "clamp(2rem,4vw,3.2rem)", fontWeight: 600, letterSpacing: "-0.05em", lineHeight: 1.1 }}
-      initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.75, delay: 0.1, ease }}
-    >
-      {children}
-    </motion.h2>
+    <section className={s.showcase} aria-label="Selected client websites">
+      <div className={s.controls}>
+        <small>Selected projects</small>
+        <span aria-live="polite">{String(index+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span>
+        <button aria-label="Previous project" onClick={()=>move(-1)}>←</button>
+        <button aria-label="Next project" onClick={()=>move(1)}>→</button>
+      </div>
+      <div className={s.reel} ref={strip} onScroll={({currentTarget:el})=>{
+        const step = (el.scrollWidth-el.clientWidth)/(count-1);
+        if(step>0) setIndex(Math.max(0,Math.min(count-1,Math.round(el.scrollLeft/step))));
+      }}>
+        {FEATURED_PROJECTS.map((project,i)=>(
+          <a key={project.url} href={project.url} target="_blank" rel="noopener noreferrer"
+            aria-current={index===i} onClick={event=>{
+              if(index!==i && event.detail>0) {
+                event.preventDefault();
+                move(i-index);
+              }
+            }}>
+            <Image src={project.preview} alt="" width={1280} height={720} sizes="(max-width:800px) 86vw, 60vw"/>
+            <div className={s.caption}>
+              <h3>{project.title} ↗</h3>
+              <p>{project.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }
 
-/* Shared card surface — plain hairline border, no color-coded accents */
-const CARD_STYLE = {
-  backgroundColor: "rgb(12,12,12)",
-  border: "1px solid rgb(26,26,26)",
-} as const;
-
-/* ── Page ─────────────────────────────────────────────────────────── */
 export default function AboutPage() {
-
-  const heroRef    = useRef<HTMLElement>(null);
-  const nameRef    = useRef<HTMLElement>(null);
-  const whoRef     = useRef<HTMLElement>(null);
-  const problemRef = useRef<HTMLElement>(null);
-  const mvRef      = useRef<HTMLElement>(null);
-  const valRef     = useRef<HTMLElement>(null);
-  const ctaRef     = useRef<HTMLElement>(null);
-
-  const heroIn    = useInView(heroRef,    { once: true, margin: "0px 0px -80px 0px" });
-  const nameIn    = useInView(nameRef,    { once: true, margin: "0px 0px -80px 0px" });
-  const whoIn     = useInView(whoRef,     { once: true, margin: "0px 0px -80px 0px" });
-  const problemIn = useInView(problemRef, { once: true, margin: "0px 0px -80px 0px" });
-  const mvIn      = useInView(mvRef,      { once: true, margin: "0px 0px -80px 0px" });
-  const valIn     = useInView(valRef,     { once: true, margin: "0px 0px -80px 0px" });
-  const ctaIn     = useInView(ctaRef,     { once: true, margin: "0px 0px -80px 0px" });
-
+  const [value,setValue] = useState(0);
   return (
-    <main className="bg-black min-h-screen pt-16">
-
-      {/* ── Hero ──────────────────────────────────────────────────── */}
-      <section ref={heroRef} className="section-padding max-w-[1200px] mx-auto flex flex-col gap-14">
-        <div className="flex flex-col gap-5 max-w-[760px]">
-          <motion.div {...fadeUp(0)} animate={heroIn ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}>
-            <Label>About VELIQ</Label>
-          </motion.div>
-          <h1
-            className="text-white"
-            style={{ fontSize: "clamp(3.5rem,7.5vw,6.9rem)", fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 1.05 }}
-          >
-            Precision at the
-            <br />
-            Speed of Ambition.
-          </h1>
-          <motion.p
-            style={{ fontSize: "clamp(1rem,1.5vw,18px)", color: "rgb(140,140,140)", lineHeight: 1.75, maxWidth: "52ch" }}
-            initial={{ opacity: 0, y: 16 }} animate={heroIn ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.22, ease }}
-          >
-            Every channel. One direction. We don&apos;t just manage your marketing. We own it with you.
-          </motion.p>
-        </div>
-
-        {/* Stats */}
-        <div className="flex flex-wrap justify-center gap-3">
-          {STATS.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="flex flex-col items-center text-center gap-2 rounded-[20px]"
-              style={{
-                width: "clamp(200px, 40%, 300px)",
-                border: "1px solid rgb(26,26,26)",
-                background: i % 4 === 0
-                  ? "linear-gradient(90deg, rgba(99,102,241,0.15) 0%, rgba(45,212,191,0.15) 100%)"
-                  : i % 4 === 1
-                  ? "linear-gradient(90deg, rgba(168,85,247,0.15) 0%, rgba(99,102,241,0.15) 100%)"
-                  : i % 4 === 2
-                  ? "linear-gradient(90deg, rgba(45,212,191,0.15) 0%, rgba(56,189,248,0.15) 100%)"
-                  : "linear-gradient(90deg, rgba(236,72,153,0.15) 0%, rgba(168,85,247,0.15) 100%)",
-                padding: "clamp(20px,2.5vw,32px)",
-              }}
-              initial={{ opacity: 0, y: 24 }} animate={heroIn ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.3 + i * 0.07, ease }}
-            >
-              <span className="text-white" style={{ fontSize: "clamp(2rem,4vw,3.2rem)", fontWeight: 700, letterSpacing: "-0.06em", lineHeight: 1 }}>
-                {stat.value}
-              </span>
-              <span style={{ fontSize: "12px", fontWeight: 600, color: "rgba(255,255,255,0.35)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-                {stat.label}
-              </span>
-            </motion.div>
-          ))}
+    <main className={s.page}>
+      <section className={s.hero}>
+        <Image className={s.glass} src="/veliq-about.webp" priority fill alt="" sizes="100vw"/>
+        <div className={s.lead}>
+          <small>About VELIQ　 /　 Cairo, Egypt</small>
+          <h1>We were<br/><em>clients first.</em></h1>
+          <p>We built the agency we wanted to hire. One team builds your website, develops your software and shows you which marketing brings in customers.</p>
+          <a className={s.arrow} href="#origin">Our story <span>↓</span></a>
         </div>
       </section>
-
-      {/* ── Why The Name — the one committed-color moment on this page ── */}
-      <section ref={nameRef} className="relative section-padding overflow-hidden">
-        <div
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{
-            width: "min(900px, 140vw)",
-            height: "min(900px, 140vw)",
-            background: "radial-gradient(circle, rgba(99,102,241,0.14) 0%, rgba(99,102,241,0.04) 45%, transparent 72%)",
-          }}
-        />
-        <div className="relative max-w-[1200px] mx-auto flex flex-col gap-12">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={nameIn ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, ease }}>
-            <Label>Why The Name</Label>
-          </motion.div>
-
-          {/* VELIQ = Velocity + Elite + IQ — clip reveal per token */}
-          <div className="flex flex-wrap items-baseline justify-center" style={{ gap: "clamp(6px,1vw,16px)", rowGap: 4 }}>
-            {EQ_TOKENS.map((token, i) => (
-              <span key={i} style={{ overflow: "hidden", display: "inline-block", lineHeight: 1.15 }}>
-                <motion.span
-                  style={{ display: "inline-block", fontSize: "clamp(2rem,4.5vw,56px)", letterSpacing: "-0.05em" }}
-                  initial={{ y: "110%" }}
-                  animate={nameIn ? { y: 0 } : {}}
-                  transition={{ duration: 0.7, delay: token.delay, ease }}
-                >
-                  {token.node}
-                </motion.span>
-              </span>
-            ))}
+      <section className={s.origin} id="origin">
+        <small>01 / How it started</small>
+        <div className={s.story}>
+          <h2>We knew who clicked.<br/><em>Who became a customer?</em></h2>
+          <div>
+            <p>Our agency reports were full of clicks and impressions. When bookings slowed, we still couldn’t tell which campaigns earned their keep.</p>
+            <p>We started VELIQ in Cairo to answer that question. Today our designers, developers and marketers follow the same customer from a first search to a booking or a sale.</p>
           </div>
         </div>
-
-        {/* Name cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {NAME_CARDS.map((card, i) => (
-            <motion.div
-              key={card.title}
-              className="flex flex-col items-center text-center gap-6 rounded-[24px]"
-              style={{
-                background: i === 0
-                  ? "linear-gradient(90deg, rgba(99,102,241,0.2) 0%, rgba(45,212,191,0.2) 100%)"
-                  : i === 1
-                  ? "linear-gradient(90deg, rgba(168,85,247,0.2) 0%, rgba(99,102,241,0.2) 100%)"
-                  : "linear-gradient(90deg, rgba(99,102,241,0.2) 0%, rgba(56,189,248,0.2) 100%)",
-                border: "1px solid rgba(99,102,241,0.22)",
-                padding: "clamp(28px,3vw,44px)",
-              }}
-              initial={{ opacity: 0, y: 32 }} animate={nameIn ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.6 + i * 0.1, ease }}
-            >
-              <div
-                className="flex items-center justify-center rounded-[18px]"
-                style={{ width: 72, height: 72, backgroundColor: INDIGO }}
-              >
-                <span className="text-white" style={{ fontSize: card.letter.length > 1 ? "22px" : "28px", fontWeight: 900 }}>{card.letter}</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <h3 style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.03em", color: INDIGO }}>{card.title}</h3>
-                <p style={{ fontSize: "14px", lineHeight: 1.65, color: "rgb(150,150,160)" }}>{card.desc}</p>
-              </div>
-            </motion.div>
+        <svg className={s.signal} viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="thread">
+              <stop stopColor="#9370ff" stopOpacity="0"/><stop offset=".45" stopColor="#ae89ff"/>
+              <stop offset=".68" stopColor="#96ffff"/><stop offset="1" stopColor="#73cdff" stopOpacity="0"/>
+            </linearGradient>
+          </defs>
+          {Array.from({length:25},(_,i)=>(
+            <path key={i} d={`M0 ${8+i*4} C360 ${180-i*9} 450 ${-96+i*9} 816 60 S1100 ${120-i*5} 1200 52`}
+              fill="none" stroke="url(#thread)" opacity=".42"/>
           ))}
-        </div>
-        </div>
+          <circle cx="816" cy="60" r="5" fill="white"/>
+        </svg>
       </section>
-
-      {/* ── Who We Are ────────────────────────────────────────────── */}
-      <section ref={whoRef} className="section-padding max-w-[1200px] mx-auto flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <motion.div initial={{ opacity: 0 }} animate={whoIn ? { opacity: 1 } : {}} transition={{ duration: 0.6 }}>
-            <Label>Who We Are</Label>
-          </motion.div>
-          <SectionHeading inView={whoIn}>A global boutique agency.</SectionHeading>
+      <ClientReel/>
+      <section className={s.reach}>
+        <h2>20+ clients</h2>
+        <p>Egypt　 /　 Saudi Arabia　 /　 UAE　 /　 United States</p>
+        <Link href="/#work">See our work ↗</Link>
+      </section>
+      <NameStudy/>
+      <section className={s.values}>
+        <div>
+          <small>03 / How we work</small>
+          <h2>What you can<br/><em>count on.</em></h2>
+          <p>Our aim is to earn your trust with every release, every report and every conversation.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {["VELIQ is a global boutique agency operating across Egypt, Saudi Arabia, UAE, and the United States, specializing in web development, app development, branding, UX, and full-stack digital marketing.",
-            "Every client gets a dedicated team. Not tasks. Not packages. A team that owns your digital presence, thinks with you, and moves with the speed and precision your business deserves.",
-          ].map((text, i) => (
-            <motion.p
-              key={i}
-              style={{ fontSize: "17px", lineHeight: 1.8, color: "rgb(140,140,140)" }}
-              initial={{ opacity: 0, y: 20 }} animate={whoIn ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.2 + i * 0.12, ease }}
-            >
-              {text}
-            </motion.p>
+        <div>
+          {principles.map(([title,description],i)=>(
+            <div className={s.rule} key={title}>
+              <h3><button aria-controls={`value-${i}`} aria-expanded={value===i} onClick={()=>setValue(value===i?-1:i)}>
+                <span>0{i+1}</span>{title}<b aria-hidden="true">+</b>
+              </button></h3>
+              <div id={`value-${i}`} aria-hidden={value!==i}><div><p>{description}</p></div></div>
+            </div>
           ))}
         </div>
       </section>
-
-      {/* ── The Problem We Solve ──────────────────────────────────── */}
-      <section ref={problemRef} className="section-padding max-w-[1200px] mx-auto flex flex-col gap-10">
-        <div className="flex flex-col gap-3">
-          <motion.div initial={{ opacity: 0 }} animate={problemIn ? { opacity: 1 } : {}} transition={{ duration: 0.6 }}>
-            <Label>Why We Exist</Label>
-          </motion.div>
-          <SectionHeading inView={problemIn}>The problem we solve.</SectionHeading>
-          <motion.p
-            style={{ fontSize: "16px", maxWidth: "56ch", lineHeight: 1.75, color: "rgb(140,140,140)" }}
-            initial={{ opacity: 0, y: 16 }} animate={problemIn ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2, ease }}
-          >
-            Most growing businesses are stuck between large agencies that treat them like a number on a spreadsheet,
-            and freelancers who can&apos;t cover all needs under one roof.
-          </motion.p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {PROBLEMS.map((item, i) => (
-            <motion.div
-              key={item.problem}
-              className="flex flex-col gap-5 rounded-[20px]"
-              style={{
-                border: "1px solid rgb(26,26,26)",
-                background: i % 3 === 0
-                  ? "linear-gradient(90deg, rgba(99,102,241,0.15) 0%, rgba(45,212,191,0.15) 100%)"
-                  : i % 3 === 1
-                  ? "linear-gradient(90deg, rgba(168,85,247,0.15) 0%, rgba(99,102,241,0.15) 100%)"
-                  : "linear-gradient(90deg, rgba(45,212,191,0.15) 0%, rgba(56,189,248,0.15) 100%)",
-                padding: "clamp(20px,2.5vw,32px)",
-              }}
-              initial={{ opacity: 0, y: 28 }} animate={problemIn ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.3 + i * 0.1, ease }}
-            >
-              <p className="text-white" style={{ fontSize: "15px", fontWeight: 600, fontStyle: "italic" }}>{item.problem}</p>
-              <div style={{ height: "1px", backgroundColor: "rgb(26,26,26)" }} />
-              <p style={{ fontSize: "14px", lineHeight: 1.7, color: "rgb(120,120,120)" }}>{item.solution}</p>
-            </motion.div>
-          ))}
-        </div>
+      <section className={s.end}>
+        <small>04 / Your turn</small>
+        <h2>What do you want<br/>to <em>build next?</em></h2>
+        <button className={s.arrow} onClick={()=>openContactPopup()}>Talk to our team <span>↗</span></button>
       </section>
-
-      {/* ── Mission & Vision ──────────────────────────────────────── */}
-      <section ref={mvRef} className="section-padding max-w-[1200px] mx-auto flex flex-col gap-10">
-        <div className="flex flex-col gap-3">
-          <motion.div initial={{ opacity: 0 }} animate={mvIn ? { opacity: 1 } : {}} transition={{ duration: 0.6 }}>
-            <Label>What Drives Us</Label>
-          </motion.div>
-          <SectionHeading inView={mvIn}>Mission &amp; Vision.</SectionHeading>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {[
-            { label: "Mission", title: "Engineering Seamless Brand Experiences", body: "VELIQ exists to engineer seamless brand experiences, combining velocity, intelligence, and creative precision, so that every web, app, design, and marketing channel our clients own moves in one unified direction: forward." },
-            { label: "Vision",  title: "The Most Trusted Growth Architecture Firm", body: "To become the most trusted growth architecture firm for elite brands across four continents, where every digital touchpoint is a deliberate act of precision, and every client engagement raises the standard for what great work looks like." },
-          ].map((card, i) => (
-            <motion.div
-              key={card.label}
-              className="flex flex-col gap-5 rounded-[24px]"
-              style={{
-                border: "1px solid rgb(26,26,26)",
-                background: i === 0
-                  ? "linear-gradient(90deg, rgba(99,102,241,0.2) 0%, rgba(45,212,191,0.2) 100%)"
-                  : "linear-gradient(90deg, rgba(168,85,247,0.2) 0%, rgba(99,102,241,0.2) 100%)",
-                padding: "clamp(24px,3vw,40px)",
-              }}
-              initial={{ opacity: 0, y: 28 }} animate={mvIn ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.2 + i * 0.12, ease }}
-            >
-              <div className="flex items-center gap-3">
-                <div style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.4)" }} />
-                <Label>{card.label}</Label>
-              </div>
-              <h3 className="text-white" style={{ fontSize: "22px", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.3 }}>{card.title}</h3>
-              <p style={{ fontSize: "15px", lineHeight: 1.75, color: "rgb(140,140,140)" }}>{card.body}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Core Values ───────────────────────────────────────────── */}
-      <section ref={valRef} className="section-padding max-w-[1200px] mx-auto flex flex-col gap-10">
-        <div className="flex flex-col gap-3">
-          <motion.div initial={{ opacity: 0 }} animate={valIn ? { opacity: 1 } : {}} transition={{ duration: 0.6 }}>
-            <Label>How We Operate</Label>
-          </motion.div>
-          <SectionHeading inView={valIn}>Our core values.</SectionHeading>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {VALUES.map((v, i) => (
-            <motion.div
-              key={v.title}
-              className="flex flex-col gap-3 rounded-[20px]"
-              style={{
-                border: "1px solid rgb(26,26,26)",
-                background: i % 6 === 0
-                  ? "linear-gradient(90deg, rgba(99,102,241,0.15) 0%, rgba(45,212,191,0.15) 100%)"
-                  : i % 6 === 1
-                  ? "linear-gradient(90deg, rgba(168,85,247,0.15) 0%, rgba(99,102,241,0.15) 100%)"
-                  : i % 6 === 2
-                  ? "linear-gradient(90deg, rgba(45,212,191,0.15) 0%, rgba(56,189,248,0.15) 100%)"
-                  : i % 6 === 3
-                  ? "linear-gradient(90deg, rgba(236,72,153,0.15) 0%, rgba(168,85,247,0.15) 100%)"
-                  : i % 6 === 4
-                  ? "linear-gradient(90deg, rgba(56,189,248,0.15) 0%, rgba(45,212,191,0.15) 100%)"
-                  : "linear-gradient(90deg, rgba(99,102,241,0.15) 0%, rgba(236,72,153,0.15) 100%)",
-                padding: "clamp(20px,2.5vw,32px)",
-              }}
-              initial={{ opacity: 0, y: 28 }} animate={valIn ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.1 + i * 0.08, ease }}
-            >
-              <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.08em" }}>0{i + 1}</span>
-              <h3 className="text-white" style={{ fontSize: "18px", fontWeight: 700, letterSpacing: "-0.03em" }}>{v.title}</h3>
-              <p style={{ fontSize: "14px", lineHeight: 1.7, color: "rgb(130,130,130)" }}>{v.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── CTA ───────────────────────────────────────────────────── */}
-      <section ref={ctaRef} className="section-padding max-w-[1200px] mx-auto flex flex-col gap-8 items-center text-center">
-        <div className="flex flex-col gap-4">
-          <motion.div initial={{ opacity: 0 }} animate={ctaIn ? { opacity: 1 } : {}} transition={{ duration: 0.6 }}>
-            <Label>Ready?</Label>
-          </motion.div>
-          <div style={{ overflow: "hidden" }}>
-            <motion.h2
-              className="text-white"
-              style={{ fontSize: "clamp(2.5rem,6vw,5rem)", fontWeight: 600, letterSpacing: "-0.05em", maxWidth: "16ch", lineHeight: 1.05 }}
-              initial={{ y: "100%" }} animate={ctaIn ? { y: 0 } : {}}
-              transition={{ duration: 0.85, delay: 0.1, ease }}
-            >
-              Great businesses deserve more than average agencies.
-            </motion.h2>
-          </div>
-          <motion.p
-            className="text-white"
-            style={{ fontSize: "18px", fontWeight: 600 }}
-            initial={{ opacity: 0, y: 16 }} animate={ctaIn ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3, ease }}
-          >
-            You deserve more.
-          </motion.p>
-        </div>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }} animate={ctaIn ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.42, ease }}
-        >
-          <button
-            onClick={() => openContactPopup()}
-            className="inline-flex items-center gap-2 rounded-full text-white cursor-pointer"
-            style={{ backgroundColor: INDIGO, fontSize: "15px", fontWeight: 600, padding: "14px 36px", letterSpacing: "-0.01em" }}
-          >
-            Get in Touch →
-          </button>
-        </motion.div>
-      </section>
-
-      <Footer />
+      <Footer/>
     </main>
   );
 }

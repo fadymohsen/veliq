@@ -1,0 +1,54 @@
+.page {background:#03040a;color:white;overflow:clip}
+.page>section {padding:9vw 7vw}
+.page>section small {display:block;font:11px monospace;letter-spacing:.15em;text-transform:uppercase;color:#ccc0ff;margin-bottom:26px}
+.page>section small:before {content:"";display:inline-block;width:32px;height:1px;background:currentColor;margin-right:12px;vertical-align:middle}
+.page>section :is(h1,h2,h3) {font-size:clamp(48px,6vw,120px);font-weight:500;letter-spacing:-.065em;line-height:1.04}
+.page>section h1 {font-size:8vw}
+.page>section em {font-family:Georgia,serif;font-weight:400;padding-right:.08em;background:linear-gradient(120deg,#c2abff,#8dedff);background-clip:text;color:transparent}
+.page>section p {max-width:46ch;color:#c4c5d6;font-size:clamp(16px,1.4vw,23px);line-height:1.65;margin:24px 0 34px}
+.pill {display:inline-block;cursor:pointer;background:#ebe8ff;color:#070819;border-radius:55px;padding:16px 26px;font-size:15px;font-weight:600;transition:background .3s}
+.pill:hover {background:#94ffed}
+.page .hero {display:grid;grid-template-columns:53% 47%;align-items:center;min-height:98svh;padding-top:max(110px,9vw);background:radial-gradient(ellipse at 76% 48%,#22205a88,transparent 44%),radial-gradient(ellipse at 0% 30%,#19183888,transparent 50%)}
+.hero p {width:87%}
+.art {position:relative;aspect-ratio:1;isolation:isolate;background:radial-gradient(ellipse 48% 12% at 50% 94%,#5e97ff44,transparent)}
+.sheet {position:absolute;width:65%;aspect-ratio:1;left:17.5%;transform:translateY(-50%) rotateX(63deg) rotateZ(45deg);border-radius:14%;border:2px solid;box-shadow:inset 0 0 26px currentColor,0 0 22px color-mix(in srgb,currentColor 32%,transparent),6px 6px 0 #070b25,8px 8px 1px currentColor;transition:transform .8s;display:grid;place-items:center;background:linear-gradient(130deg,#12102ee6,transparent 58%,#ffffff25),linear-gradient(45deg,#0c0f30 20%,color-mix(in srgb,currentColor 35%,#030720) 70%,#171539)}
+.sheet:before {content:"";position:absolute;inset:6%;border:1px solid #fff4;border-radius:12%;background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 10%),repeating-linear-gradient(#fff1 0 1px,transparent 1px 10%)}
+.sheet svg {width:36%;height:auto;transform:rotate(-45deg);filter:drop-shadow(0 0 13px currentColor)}
+.art:hover .sheet:nth-child(odd) {transform:translateY(-56%) rotateX(63deg) rotateZ(65deg)}
+.gallery {display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:start;margin-top:6vw}
+.stage {position:sticky;top:max(100px,calc(50svh - 14vw));height:28vw;border-radius:24px;overflow:hidden;background:#141326;box-shadow:0 0 110px #48369835}
+.stage img {object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .5s,transform .8s}
+.stage img[data-active=true] {opacity:1;transform:none}
+.stage div {position:absolute;bottom:6%;left:6%;width:88%;display:flex;background:#ffffff55;height:3px}
+.stage span {height:100%;background:white;transition:transform .45s}
+.gallery article {border-top:1px solid #ffffff28;padding:5vw 0;scroll-margin-top:80px}
+.gallery article img {display:none}
+.page .gallery h3 {font-size:clamp(34px,4vw,86px)}
+.gallery a,.close a {color:#a6defe;border-bottom:1px solid;padding-bottom:5px}
+.gallery a:hover,.close a:hover {color:white}
+.page .combo {background:linear-gradient(90deg,#05051b 8%,#06071beb 38%,#04051b22),url('/veliq-studio.webp') center/cover}
+.page .close {text-align:center;background:radial-gradient(ellipse at center,#29225799,transparent 70%)}
+.page .close p {margin-inline:auto}
+.close a {display:inline-block;margin:20px}
+@media(prefers-reduced-motion:no-preference){
+ .art {animation:float 5s ease-in-out infinite alternate}
+ @supports(animation-timeline:view()){
+  .gallery article,.combo h2 {animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ }
+}
+@keyframes float {to{translate:0 -3%}}
+@keyframes rise {from{opacity:.2;translate:0 25px}}
+@media(max-width:800px){
+ .page>section {padding:76px 6vw}
+ .page .hero,.gallery {display:block}
+ .page .hero {padding:115px 6vw 0;min-height:0}
+ .hero p {width:100%}
+ .page>section h1 {font-size:15vw}
+ .page>section h2 {font-size:10vw}
+ .art {max-width:420px;margin:32px auto 0}
+ .stage {display:none}
+ .gallery article {padding:36px 0}
+ .gallery article img {display:block;width:100%;border-radius:16px;margin-bottom:26px}
+ .page .combo {background:linear-gradient(#030411aa,#06061deb),url('/veliq-studio.webp') center/cover}
+}
+@media(prefers-reduced-motion:reduce){.page *{transition:none!important}}

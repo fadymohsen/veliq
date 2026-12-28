@@ -4,6 +4,10 @@ import { SERVICES } from "@/lib/services";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
 import OpenPopupButton from "@/components/ui/OpenPopupButton";
 
+import s from "./Services.module.css";
+import Gallery from "./Gallery";
+import Image from "next/image";
+
 const ICONS: Record<string, React.ReactNode> = {
   "website-development": (
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -65,113 +69,64 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <main className="bg-black min-h-screen pt-16">
+    <main className={s.page}>
       <JsonLd data={breadcrumbSchema([
         { name: "Home", url: "https://www.veliq.co" },
         { name: "Services", url: "https://www.veliq.co/services" },
       ])} />
-      <section className="section-padding max-w-[1200px] mx-auto flex flex-col gap-16">
-
-        <div className="flex flex-col gap-4">
-          <h1 className="heading-1 text-white">Services</h1>
-          <p className="para-32 text-[rgb(201,201,201)] max-w-2xl">
-            Six focused disciplines. One dedicated team. Every channel aligned to one direction: your growth.
-          </p>
+      <section className={s.hero}>
+        <div>
+          <small>VELIQ / Services</small>
+          <h1>Build it.<br/><em>Get it found.</em></h1>
+          <p>From the first Google search to a repeat order, our team designs the product and the campaigns that bring customers back.</p>
+          <a className={s.pill} href="#disciplines">Explore our services ↓</a>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {SERVICES.map((service, i) => (
-            <Link
-              key={service.slug}
-              href={`/services/${service.slug}`}
-              className="group flex flex-col gap-6 p-8 rounded-[24px] transition-all duration-300 hover:border-[rgb(99,102,241)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(99,102,241,0.08)]"
-              style={{ backgroundColor: "rgb(14,14,14)", border: "1px solid rgb(28,28,28)" }}
-            >
-              {/* Icon */}
-              <div
-                className="flex items-center justify-center rounded-[16px] shrink-0"
-                style={{ width: 64, height: 64, backgroundColor: "rgb(99,102,241)" }}
-              >
-                {ICONS[service.slug]}
-              </div>
-
-              {/* Content */}
-              <div className="flex flex-col gap-3 flex-1">
-                <span className="text-[rgb(124,124,124)]" style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  0{i + 1}
-                </span>
-                <h2 className="text-white" style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "-0.03em" }}>
-                  {service.title}
-                </h2>
-                <p className="text-[rgb(201,201,201)]" style={{ fontSize: "14px", lineHeight: 1.65 }}>
-                  {service.desc}
-                </p>
-              </div>
-
-              <span
-                className="self-start text-white group-hover:gap-2 transition-all"
-                style={{ fontSize: "13px", fontWeight: 600, color: "rgb(99,102,241)" }}
-              >
-                Learn more →
-              </span>
-            </Link>
+        <div className={s.art} aria-hidden="true">
+          {SERVICES.map(({slug},i)=>(
+            <div className={s.sheet} key={slug} style={{top:(i*11+22)+"%",zIndex:6-i,color:`hsl(${265-i*17} 100% 73%)`}}>
+              {ICONS[slug]}
+            </div>
           ))}
         </div>
-
-        {/* SEO landing page cross-link */}
-        <Link
-          href="/website-development-with-seo"
-          className="group rounded-[20px] p-8 flex flex-col sm:flex-row items-center justify-between gap-6 transition-colors hover:border-[rgba(99,102,241,0.4)]"
-          style={{ backgroundColor: "rgb(14,14,14)", border: "1px solid rgb(28,28,28)" }}
-        >
-          <div className="flex flex-col gap-2">
-            <h2 className="text-white" style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.03em" }}>
-              Website Development with SEO Built In
-            </h2>
-            <p className="text-[rgb(160,160,160)]" style={{ fontSize: "14px", lineHeight: 1.5 }}>
-              Learn how we combine web development and technical SEO from day one, so your site ranks from the moment it launches.
-            </p>
-          </div>
-          <svg
-            className="shrink-0 transition-transform group-hover:translate-x-1"
-            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(99,102,241)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </Link>
-
-        {/* CTA + Blog link */}
-        <div
-          className="rounded-[20px] p-8 flex flex-col sm:flex-row items-center justify-between gap-6"
-          style={{ backgroundColor: "rgb(14,14,14)", border: "1px solid rgb(28,28,28)" }}
-        >
-          <div className="flex flex-col gap-2">
-            <h2 className="text-white" style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.03em" }}>
-              Not sure which service fits?
-            </h2>
-            <p className="text-[rgb(160,160,160)]" style={{ fontSize: "14px", lineHeight: 1.5 }}>
-              Book a free discovery meeting or explore our blog for insights on web development, SEO, and growth strategy.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 rounded-full text-white hover:opacity-80 transition-opacity"
-              style={{ border: "1px solid rgb(40,40,40)", fontSize: "13px", fontWeight: 500, padding: "10px 20px" }}
-            >
-              Read the Blog →
-            </Link>
-            <OpenPopupButton
-              className="inline-flex items-center gap-2 rounded-full text-white hover:opacity-90 transition-opacity cursor-pointer"
-              style={{ backgroundColor: "rgb(99,102,241)", fontSize: "13px", fontWeight: 600, padding: "10px 20px" }}
-            >
-              Book a Meeting →
-            </OpenPopupButton>
-          </div>
-        </div>
       </section>
-
+      <section id="disciplines" className={s.guide}>
+        <small>01 / What we do</small>
+        <h2>Six services. <em>One team.</em></h2>
+        <Gallery images={SERVICES.map(service=>service.image)}>
+          {SERVICES.map(({slug,title,image},i)=>(
+            <article key={slug} id={slug}>
+              <Image src={image} width={800} height={450} alt="" sizes="90vw"/>
+              <small>0{i+1} / 06</small>
+              <h3>{title}</h3>
+              <p>{descriptions[slug]}</p>
+              <Link href={`/services/${slug}`} aria-label={`Explore ${title}`}>Explore service ↗</Link>
+            </article>
+          ))}
+        </Gallery>
+      </section>
+      <section className={s.combo}>
+        <small>02 / Website development + SEO</small>
+        <h2>Ready for search<br/><em>on launch day.</em></h2>
+        <p>We map the searches your customers make to the pages they need. Then we build those pages, test mobile speed and set up tracking before you go live.</p>
+        <Link className={s.pill} href="/website-development-with-seo">See what’s included ↗</Link>
+      </section>
+      <section className={s.close}>
+        <small>03 / Get started</small>
+        <h2>Where should <em>you start?</em></h2>
+        <p>Tell us what you want customers to do. We’ll help you choose a first step in a free discovery call.</p>
+        <OpenPopupButton className={s.pill}>Book a free meeting ↗</OpenPopupButton>
+        <Link href="/blog">Read the blog →</Link>
+      </section>
       <Footer />
     </main>
   );
 }
+
+const descriptions: Record<string,string> = {
+  "website-development": "Give visitors a clear path from the first page to a booking, enquiry or purchase. We design and build fast websites around that action.",
+  seo: "What do buyers type into Google before they call you? We use those searches to guide your content, fix technical issues and track qualified enquiries.",
+  "mobile-applications": "Let customers book a session, manage an order or renew a plan from their phone. We design, build and maintain apps for iOS and Android.",
+  "social-media": "Turn the questions in your inbox into posts and videos. We plan the calendar, create the content and track which stories start conversations.",
+  "marketing-strategy": "Decide who you want to reach, what to offer and where to spend. We turn customer research into a channel plan with clear measures of success.",
+  "media-buying": "Put your budget behind the ads that bring in customers. We test creative, audiences and landing pages, then adjust spend based on the cost per lead or sale.",
+};
