@@ -2,92 +2,14 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Image from "next/image";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-type Shot = { src: string; col: string; row: string; rotate: number };
-
-// 3 columns x 3 rows — every tile is one uniform cell, gap keeps tiles from ever touching.
-const DESKTOP_SHOTS: Shot[] = [
-  { src: "/uploads/coach-shiko-screen.webp", col: "1", row: "1", rotate: -3 },
-  { src: "/uploads/initio-screen.webp", col: "2", row: "1", rotate: 4 },
-  { src: "/uploads/nothing-ads-screen.webp", col: "3", row: "1", rotate: -4 },
-  { src: "/uploads/diwan-coffee-screen.webp", col: "1", row: "2", rotate: 3 },
-  { src: "/uploads/isc-motors-screen.webp", col: "2", row: "2", rotate: -2 },
-  { src: "/uploads/coach-shiko-1.webp", col: "3", row: "2", rotate: 5 },
-  { src: "/uploads/initio-1.webp", col: "1", row: "3", rotate: -5 },
-  { src: "/uploads/coach-shiko-2.webp", col: "2", row: "3", rotate: 3 },
-  { src: "/uploads/initio-2.webp", col: "3", row: "3", rotate: -3 },
-];
-
-// 2 columns x 3 rows — 6 shots, lighter load on mobile.
-const MOBILE_SHOTS: Shot[] = [
-  { src: "/uploads/coach-shiko-screen.webp", col: "1", row: "1", rotate: -4 },
-  { src: "/uploads/initio-screen.webp", col: "2", row: "1", rotate: 4 },
-  { src: "/uploads/nothing-ads-screen.webp", col: "1", row: "2", rotate: 3 },
-  { src: "/uploads/diwan-coffee-screen.webp", col: "2", row: "2", rotate: -3 },
-  { src: "/uploads/isc-motors-screen.webp", col: "1", row: "3", rotate: 2 },
-  { src: "/uploads/coach-shiko-1.webp", col: "2", row: "3", rotate: -4 },
-];
-
-function BackgroundShots({
-  shots,
-  className,
-  gridCols,
-  gridRows,
-  opacity = 0.6,
-}: {
-  shots: Shot[];
-  className?: string;
-  gridCols: number;
-  gridRows: number;
-  opacity?: number;
-}) {
-  return (
-    <div
-      className={`pointer-events-none absolute inset-0 grid ${className ?? ""}`}
-      style={{
-        gridTemplateColumns: `repeat(${gridCols}, 1fr)`,
-        gridTemplateRows: `repeat(${gridRows}, 1fr)`,
-        gap: "22px",
-        padding: "22px",
-      }}
-    >
-      {shots.map((shot, i) => (
-        <motion.div
-          key={shot.src + i}
-          className="relative rounded-xl overflow-hidden border border-white/10 bg-black"
-          style={{ gridColumn: shot.col, gridRow: shot.row, rotate: `${shot.rotate}deg` }}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity, scale: 1 }}
-          transition={{ duration: 1, delay: 0.15 + i * 0.06, ease: EASE }}
-        >
-          <Image src={shot.src} alt="" fill sizes="(max-width: 768px) 45vw, 30vw" className="object-contain" priority={i < 2} />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
 
 export default function HeroSection() {
   return (
     <section
       className="relative w-full min-h-screen overflow-hidden flex items-center justify-center bg-black"
     >
-      {/* Full-bleed grid of project screenshots — each tile isolated, never overlapping */}
-      <BackgroundShots shots={DESKTOP_SHOTS} gridCols={3} gridRows={3} className="hidden md:grid" opacity={0.85} />
-      <BackgroundShots shots={MOBILE_SHOTS} gridCols={2} gridRows={3} className="md:hidden" opacity={0.6} />
-
-      {/* Dark overlay for legibility */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.8) 45%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0.35) 100%)",
-        }}
-      />
-
       {/* Subtle ambient glow */}
       <div className="pointer-events-none absolute inset-0">
         <div
@@ -95,7 +17,7 @@ export default function HeroSection() {
           style={{
             width: "min(800px, 120vw)",
             height: "min(800px, 120vw)",
-            background: "radial-gradient(circle, rgba(99,102,241,0.1) 0%, rgba(99,102,241,0.03) 40%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(99,102,241,0.12) 0%, rgba(99,102,241,0.04) 40%, transparent 70%)",
           }}
         />
       </div>
