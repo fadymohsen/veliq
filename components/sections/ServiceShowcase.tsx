@@ -33,7 +33,7 @@ const scenes: Record<string, [string,string,string,string]> = {
 
 const particles = 4500;
 
-// Sample the same number of points on each drawing so every dot has a destination.
+// Sample the stroked symbol once, with an even distribution of dots.
 function sample(path: string) {
   const mask = document.createElement("canvas");
   mask.width = mask.height = 320;
@@ -55,90 +55,132 @@ function sample(path: string) {
 
 type Service = {slug: string; title: string};
 
+function drawSymbol(surface: HTMLCanvasElement, slug: string) {
+  const ctx = surface.getContext("2d");
+  if (!ctx) return;
+  const [,color,,path] = scenes[slug];
+  const coords = sample(path);
+  const size = matchMedia("(max-width: 760px)").matches ? 600 : 1000;
+  surface.width = surface.height = size;
+  ctx.setTransform(size/400, 0, 0, size/400, size/2, size/2);
+  for (let i=0; i<particles; i++) {
+    if (i%1500===0) {
+      ctx.fillStyle = i===3000 ? "#ffffff" : color;
+      ctx.globalAlpha = i===0 ? .22 : i===1500 ? .78 : .9;
+    }
+    const depth = Math.sin(i*53)*Math.cos(i*7)*(i<1500 ? 32 : 8);
+    const dot = i<1500 ? 2.2 : i<3000 ? 1.7 : 1.05;
+    ctx.fillRect(coords[2*i]+depth*.16, coords[2*i+1]+depth*.24, dot, dot);
+  }
+  return coords;
+}
+
 export default function ServiceShowcase({services}: {services: Service[]}) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const [active,setActive] = useState(0);
   const count = services.length;
-  const current = services[active];
-  const [,color,copy] = scenes[current.slug];
+  const color = scenes[services[active].slug][1];
 
-  useEffect(()=>{
+  useEffect(() => {
     const section = root.current!;
     const frame = stage.current!;
-    const surface = canvas.current!;
-    const ctx = surface.getContext("2d");
-    if (!ctx) return;
+    const panels = frame.querySelectorAll("canvas[data-active]");
+    const transition = frame.querySelector<HTMLCanvasElement>("canvas[data-transition]")!;
+    const ctx = transition.getContext("2d");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const shapes = new Map<number,Float32Array>();
-    function points(i:number) {
-      if (!shapes.has(i)) shapes.set(i,sample(scenes[services[i].slug][3]));
-      return shapes.get(i)!;
-    }
-    let request = 0, last = -1, tilt = 0;
-    const scatter = Float32Array.from({length: particles},(_,i)=>Math.sin(i*53)*Math.cos(i*7));
-    const draw = () => {
-      request = 0;
-      const distance = section.offsetHeight - frame.offsetHeight;
-      const progress = Math.max(0,Math.min(1,-section.getBoundingClientRect().top / distance));
-      const index = Math.min(count-1,Math.floor(progress*count));
-      setActive(index);
-      const position = reduced.matches ? index : Math.max(0,Math.min(count-1,progress*count-.5));
-      if (position===last) return;
-      last = position;
-      const base = Math.floor(position);
-      const mix = Math.max(0,Math.min(1,(position-base-.26)/.48));
-      const t = mix*mix*(3-2*mix);
-      const burst = Math.sin(t*Math.PI);
-      const from = points(base), to = t ? points(base+1) : from;
-      const unit = surface.width/400;
-      ctx.setTransform(unit,0,0,unit,surface.width/2,surface.height/2);
-      ctx.clearRect(-200,-200,400,400);
-      const angle = reduced.matches ? 0 : tilt + Math.sin(position*Math.PI*2)*.12;
-      const cos = Math.cos(angle), sin = Math.sin(angle);
-      for(let i=0;i<particles;i++){
-        if(i%1500===0) {
-          ctx.fillStyle = i===3000 ? "#ffffff" : scenes[services[index].slug][1];
-          ctx.globalAlpha = i===0 ? .22 : i===1500 ? .78 : .9;
-        }
-        const k = i*2;
-        const depth = scatter[i]*(i<1500 ? 32 : 8);
-        const x = from[k]*(1-t) + to[k]*t + burst*scatter[i]*82;
-        const y = from[k+1]*(1-t) + to[k+1]*t + burst*scatter[(i+17)%particles]*92;
-        const size = i<1500 ? 2.2 : i<3000 ? 1.7 : 1.05;
-        ctx.fillRect(x*cos-depth*sin,y + depth*.24 + x*angle*.21,size,size);
+    const shapes = new Map<number, Float32Array>();
+    let animation = 0;
+
+    function prepareSymbol(i: number) {
+      if (!shapes.has(i)) {
+        const coords = drawSymbol(panels[i] as HTMLCanvasElement, services[i].slug);
+        if (coords) shapes.set(i, coords);
       }
-    };
-    const queue = () => { if (!request) request = requestAnimationFrame(draw); };
-    const resize = () => {
-      surface.width = surface.height = Math.min(1400,Math.round(surface.clientWidth * Math.min(devicePixelRatio,2)));
-      last = -1;
-      queue();
-    };
-    const move = (event?:PointerEvent) => {
+      return shapes.get(i);
+    }
+
+    // Only animate a lightweight subset of dots between cached, full detail icons.
+    function dissolve(start: number, end: number) {
+      cancelAnimationFrame(animation);
+      if (!ctx) return;
+      ctx.clearRect(0, 0, 400, 400);
       if (reduced.matches) return;
-      tilt = event?.type === "pointermove" ? (event.clientX / innerWidth - .5)*.7 : 0;
-      last = -1;
-      queue();
-    };
-    const observer = new ResizeObserver(resize);
-    observer.observe(surface);
+      const from = prepareSymbol(start);
+      const to = prepareSymbol(end);
+      if (!from || !to) return;
+      const began = performance.now();
+      function tick(now: number) {
+        if (!ctx || !from || !to) return;
+        ctx.clearRect(0, 0, 400, 400);
+        const p = Math.min(1, (now - began) / 480);
+        if (p >= 1) return;
+        const mix = p*p*(3-2*p);
+        const spread = Math.sin(p*Math.PI);
+        ctx.fillStyle = scenes[services[p < .5 ? start : end].slug][1];
+        ctx.globalAlpha = .78 * Math.min(1, spread * 3);
+        for (let i=0; i<particles; i+=3) {
+          const k = i*2;
+          const x = from[k] + (to[k]-from[k])*mix + scatter[i]*spread;
+          const y = from[k+1] + (to[k+1]-from[k+1])*mix + scatter[i+1]*spread;
+          ctx.fillRect(Math.round(200+x),Math.round(200+y),2,2);
+        }
+        animation = requestAnimationFrame(tick);
+      }
+      animation = requestAnimationFrame(tick);
+    }
+    const scatter = Float32Array.from({length:particles}, (_,i)=>Math.sin(i*53)*Math.cos(i*7)*95);
+    let pending = 0;
+    let previous = -1;
+
+    function sync() {
+      pending = 0;
+      const top = section.getBoundingClientRect().top;
+      const range = section.offsetHeight - frame.offsetHeight;
+      const index = Math.max(0, Math.min(count - 1, Math.floor(-top * count / range)));
+      if (index !== previous) {
+        if (previous >= 0 && top <= 0 && top >= -range) dissolve(previous, index);
+        previous = index;
+        setActive(index);
+      }
+    }
+    function queue() {
+      if (!pending) pending = requestAnimationFrame(sync);
+    }
+
+    // Prepare one texture per frame on approach. Scrolling only composites them.
+
+    let painting = 0;
+    function prepare() {
+      const next = shapes.has(previous)
+        ? services.findIndex((_, i) => !shapes.has(i)) : previous;
+      if (next < 0) return;
+      prepareSymbol(next);
+      if (shapes.size < count) painting = requestAnimationFrame(prepare);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        sync();
+        if (shapes.size < count) painting = requestAnimationFrame(prepare);
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", queue);
+      } else {
+        window.removeEventListener("scroll", queue);
+        window.removeEventListener("resize", queue);
+        cancelAnimationFrame(painting);
+      }
+    }, {rootMargin:"100% 0px"});
     observer.observe(section);
-    frame.addEventListener("pointermove",move);
-    frame.addEventListener("pointerleave",move);
-    reduced.addEventListener("change",resize);
-    window.addEventListener("scroll",queue,{passive:true});
-    resize();
-    return ()=>{
+    return () => {
       observer.disconnect();
-      cancelAnimationFrame(request);
-      frame.removeEventListener("pointermove",move);
-      frame.removeEventListener("pointerleave",move);
-      reduced.removeEventListener("change",resize);
-      window.removeEventListener("scroll",queue);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      cancelAnimationFrame(painting);
+      cancelAnimationFrame(pending);
+      cancelAnimationFrame(animation);
     };
-  },[services,count]);
+  }, [services,count]);
 
   function jump(i:number){
     const section = root.current!;
@@ -152,14 +194,23 @@ export default function ServiceShowcase({services}: {services: Service[]}) {
       <div ref={stage} className={s.stage}>
         <header><h2 id="service-title">06 / Services</h2><Link href="/services">All services ↗</Link></header>
         <div className={s.body}>
-          <div key={current.slug} className={s.copy} aria-live="polite">
+          <div className={s.copy} aria-live="polite">
             <small>0{active+1}　/　0{count}</small>
-            <h3>{current.title}</h3>
-            <p>{copy}</p>
-            <Link href={`/services/${current.slug}`}>Explore service ↗</Link>
+            <div className={s.pages}>
+              {services.map(({slug,title},i)=>(
+                <div key={slug} className={s.page} aria-hidden={i!==active}>
+                  <h3>{title}</h3>
+                  <p>{scenes[slug][2]}</p>
+                </div>
+              ))}
+            </div>
+            <Link href={`/services/${services[active].slug}`}>Explore service ↗</Link>
           </div>
           <div className={s.art} aria-hidden="true">
-            <canvas ref={canvas}/>
+            {services.map(({slug},i)=>(
+              <canvas key={slug} data-active={i===active} style={{color:scenes[slug][1]}}/>
+            ))}
+            <canvas data-transition="" width={400} height={400}/>
           </div>
         </div>
         <nav aria-label="Choose a service">
@@ -170,7 +221,7 @@ export default function ServiceShowcase({services}: {services: Service[]}) {
           ))}
         </nav>
       </div>
-      <div aria-hidden="true" style={{height:`${count*96}svh`}}/>
+      <div aria-hidden="true" style={{height:`${count*98}svh`}}/>
     </section>
   );
 }
